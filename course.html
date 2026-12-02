@@ -1,136 +1,71 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="FB5807P 管理信息系统（中文）— AI Technology, Digital Transformation, and Innovation" />
-  <title>AI Technology, Digital Transformation, and Innovation — 3Cats</title>
-  <style>
-    :root { color-scheme: light; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #fafaf8;
-      color: #161616;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      line-height: 1.7;
-      padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 2rem) 6rem;
-    }
-    .wrap { max-width: 720px; margin: 0 auto; }
-    .back {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #161616;
-      text-decoration: none;
-      opacity: 0.45;
-      margin-bottom: clamp(2.5rem, 8vw, 4.5rem);
-      transition: opacity 0.2s ease;
-    }
-    .back:hover, .back:focus-visible { opacity: 1; outline: none; }
-    h1 {
-      font-size: clamp(1.9rem, 5.4vw, 3rem);
-      font-weight: 300;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-    }
-    .subtitle {
-      margin-top: 0.85rem;
-      font-size: clamp(0.9rem, 2.1vw, 1rem);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      color: rgba(22, 22, 22, 0.52);
-    }
-    section {
-      margin-top: clamp(2.5rem, 7vw, 3.75rem);
-      padding-top: clamp(1.5rem, 4vw, 2rem);
-      border-top: 1px solid rgba(22, 22, 22, 0.1);
-    }
-    h2 {
-      font-size: 0.76rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(22, 22, 22, 0.42);
-      margin-bottom: 1.15rem;
-    }
-    p, li { font-size: clamp(0.95rem, 2.2vw, 1.02rem); color: rgba(22, 22, 22, 0.8); }
-    .overview p { text-align: justify; }
-    .overview p + p { margin-top: 1.05rem; }
-    .placeholder { color: rgba(22, 22, 22, 0.32); font-style: italic; }
-    ul { padding-left: 1.1rem; }
-    li + li { margin-top: 0.45rem; }
-    .readings { list-style: none; padding: 0; }
-    .readings li + li { margin-top: 1.4rem; }
-    .readings a {
-      display: block;
-      color: #161616;
-      text-decoration: none;
-    }
-    .readings .book-title {
-      display: inline;
-      border-bottom: 1px solid rgba(22, 22, 22, 0.18);
-      transition: border-color 0.2s ease;
-    }
-    .readings a:hover .book-title,
-    .readings a:focus-visible .book-title { border-bottom-color: #161616; }
-    .readings a:focus-visible { outline: none; }
-    .readings .source {
-      display: block;
-      margin-top: 0.35rem;
-      font-size: 0.76rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(22, 22, 22, 0.4);
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FB5807P 管理信息系统（中文）· 课程模块、网页幻灯片与阅读资料">
+  <title>AI Technology, Digital Transformation, and Innovation | FB5807P</title>
+  <link rel="stylesheet" href="course-assets/course.css">
 </head>
 <body>
-  <div class="wrap">
-    <a class="back" href="index.html">&larr; 3Cats</a>
+  <div class="site-wrap">
+    <nav class="site-nav" aria-label="站点导航"><a class="deck-brand" href="index.html">3Cats 首页</a></nav>
+    <main>
+      <header class="site-hero">
+        <p class="eyebrow">FB5807P · 管理信息系统（中文）</p>
+        <h1 lang="en">AI Technology, Digital Transformation, and Innovation</h1>
+        <p class="lead">用管理学视角理解数字技术如何改变企业流程、组织决策与市场竞争。课堂从 AI 应用的管理难题出发，再借信息系统研究的理论与证据解释这些现象。</p>
+      </header>
 
-    <h1>AI Technology, Digital Transformation, and Innovation</h1>
-    <p class="subtitle">FB5807P &middot; 管理信息系统（中文）</p>
+      <section class="site-block" aria-labelledby="modules">
+        <h2 id="modules">课堂幻灯片</h2>
+        <div class="grid">
+          <article class="card module-card">
+            <span class="eyebrow">MODULE 01</span>
+            <h3>引言｜AI 困局</h3>
+            <p>从模型即服务到业务试点，讨论如何衡量 AI 表现、校准信任并设计人机协作。</p>
+            <div class="card-links">
+              <a class="button" href="module01-intro-ai-dilemma.html">打开 Module 01</a>
+              <a href="module01-intro-ai-dilemma.html#narration">语音讲解</a>
+            </div>
+          </article>
+          <article class="card module-card">
+            <span class="eyebrow">MODULE 02</span>
+            <h3>信息系统研究</h3>
+            <p>从企业电脑到生成式 AI，回顾信息系统学科的演进，并深入解读 Google 效应和技术采纳研究。</p>
+            <div class="card-links">
+              <a class="button primary" href="module02-information-systems-research.html">打开 Module 02</a>
+              <a href="module02-information-systems-research.html#timeline">学科时间线</a>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    <section class="overview">
-      <h2>Overview</h2>
-      <p>数字经济时代，信息技术的快速发展为企业带来了市场拓展、效率提升、产品创新和模式转型等机遇。数字化、智能化转型是所有企业管理者必须面对并主动拥抱的挑战。有效管理（治理）企业的智能信息技术与信息系统，推动颠覆性和持续性的数字化转型升级，要求企业管理者拓展技术视野，并精通数字化转型相关的管理知识。</p>
-      <p>本课程探讨信息技术（Information Technology，IT）在企业经营中所扮演的战略性角色，以及利用信息技术赋能业务发展与组织转型的一般策略。主题涵盖 IT 与企业战略协同、信息技术规划与治理、利用 IT 实现价值创新与流程重建、平台与企业边界、数字市场等内容。课程重点在于探索如何借助 IT 提升企业与组织的市场竞争力。</p>
-      <p>本课程希望向同学展示企业在数字经济与智能化时代所面临的管理挑战。数字技术正在改变组织的方方面面：数字化产品与服务；新型数字化渠道与商业模式；组织管理客户关系的方式；内部流程与外部供应链的管理方式；基于商业分析的决策制定；研发与创新的组织方式，等等。企业的数字化、智能化转型是一项内涵广泛且颇具挑战性的课题。同时，数字技术日新月异。近年来，以生成式模型为基础的新一代人工智能平台与工具快速迭代，在为企业带来转型机遇的同时，也带来了焦虑与疑惑。适应瞬息万变的市场与技术环境，要求管理者对数字化转型的力量形成系统理解，并对最新模式、工具、框架与方法有广泛的涉猎和深刻的见解。本课程将通过理论讲授、案例分析与开放性讨论，帮助同学构建知识体系，并形成对前沿趋势的洞察。</p>
-    </section>
+      <section class="site-block" aria-labelledby="research">
+        <h2 id="research">研究案例</h2>
+        <ul class="reading-list">
+          <li><a href="module02-information-systems-research.html#google-effect">Google 效应与交互记忆</a><span class="meta">Sparrow、Liu 与 Wegner · Science，2011</span></li>
+          <li><a href="module02-information-systems-research.html#tam">从 TAM 到 UTAUT2</a><span class="meta">Venkatesh、Thong 与 Xu · MIS Quarterly，2012</span></li>
+        </ul>
+      </section>
 
-    <section>
-      <h2>Modules</h2>
-      <ul class="readings">
-        <li>
-          <a href="module01-intro-ai-dilemma.html">
-            <span class="book-title">Module 01 · 引言：AI困局</span>
-            <span class="source">DAY 1 · 从 MaaS hype 到人机协作的真实图景</span>
-          </a>
-        </li>
-      </ul>
-      <p class="placeholder" style="margin-top: 1.5rem;">更多 Module 即将上线。</p>
-    </section>
+      <section class="site-block" aria-label="课程简介">
+        <details class="course-overview">
+          <summary>课程简介与教学目标</summary>
+          <p>数字经济时代，信息技术的快速发展为企业带来了市场拓展、效率提升、产品创新和模式转型等机遇。数字化、智能化转型是所有企业管理者必须面对并主动拥抱的挑战。有效管理（治理）企业的智能信息技术与信息系统，推动颠覆性和持续性的数字化转型升级，要求企业管理者拓展技术视野，并精通数字化转型相关的管理知识。</p>
+          <p>本课程探讨信息技术（Information Technology，IT）在企业经营中所扮演的战略性角色，以及利用信息技术赋能业务发展与组织转型的一般策略。主题涵盖 IT 与企业战略协同、信息技术规划与治理、利用 IT 实现价值创新与流程重建、平台与企业边界、数字市场等内容。课程重点在于探索如何借助 IT 提升企业与组织的市场竞争力。</p>
+          <p>本课程希望向同学展示企业在数字经济与智能化时代所面临的管理挑战。数字技术正在改变组织的方方面面：数字化产品与服务；新型数字化渠道与商业模式；组织管理客户关系的方式；内部流程与外部供应链的管理方式；基于商业分析的决策制定；研发与创新的组织方式，等等。企业的数字化、智能化转型是一项内涵广泛且颇具挑战性的课题。同时，数字技术日新月异。近年来，以生成式模型为基础的新一代人工智能平台与工具快速迭代，在为企业带来转型机遇的同时，也带来了焦虑与疑惑。适应瞬息万变的市场与技术环境，要求管理者对数字化转型的力量形成系统理解，并对最新模式、工具、框架与方法有广泛的涉猎和深刻的见解。本课程将通过理论讲授、案例分析与开放性讨论，帮助同学构建知识体系，并形成对前沿趋势的洞察。</p>
+        </details>
+      </section>
 
-    <section>
-      <h2>Readings &amp; Resources</h2>
-      <ul class="readings">
-        <li>
-          <a href="https://research.cuhk.edu.hk/en/publications/navigating-the-factor-zoo-the-science-of-quantitative-investing/" target="_blank" rel="noopener">
-            <span class="book-title">Navigating the Factor Zoo: The Science of Quantitative Investing</span>
-            <span class="source">CUHK Research Portal</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://research.cuhk.edu.hk/en/publications/%E6%95%B0%E5%AD%97%E8%B7%83%E8%BF%81%E6%95%B0%E5%AD%97%E5%8C%96%E5%8F%98%E9%9D%A9%E7%9A%84%E6%88%98%E7%95%A5%E4%B8%8E%E6%88%98%E6%9C%AF-3/" target="_blank" rel="noopener">
-            <span class="book-title">数字跃迁：数字化变革的战略与战术</span>
-            <span class="source">CUHK Research Portal</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+      <section class="site-block" aria-labelledby="readings">
+        <h2 id="readings">延伸阅读</h2>
+        <ul class="reading-list">
+          <li><a href="https://research.cuhk.edu.hk/en/publications/navigating-the-factor-zoo-the-science-of-quantitative-investing/" lang="en">Navigating the Factor Zoo: The Science of Quantitative Investing</a><span class="meta">CUHK Research Portal</span></li>
+          <li><a href="https://research.cuhk.edu.hk/en/publications/%E6%95%B0%E5%AD%97%E8%B7%83%E8%BF%81%E6%95%B0%E5%AD%97%E5%8C%96%E5%8F%98%E9%9D%A9%E7%9A%84%E6%88%98%E7%95%A5%E4%B8%8E%E6%88%98%E6%9C%AF-3/">数字跃迁：数字化变革的战略与战术</a><span class="meta">CUHK Research Portal</span></li>
+        </ul>
+      </section>
+    </main>
   </div>
 </body>
 </html>

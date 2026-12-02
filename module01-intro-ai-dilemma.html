@@ -1,685 +1,129 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="FB5807P · Module 01 · 引言：AI困局" />
-  <title>Module 01 · 引言：AI困局 — FB5807P</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #fafaf8;
-      --fg: #161616;
-      --fg-muted: rgba(22, 22, 22, 0.52);
-      --fg-soft: rgba(22, 22, 22, 0.8);
-      --fg-subtle: rgba(22, 22, 22, 0.42);
-      --border: rgba(22, 22, 22, 0.1);
-      --border-strong: rgba(22, 22, 22, 0.18);
-      --accent: #161616;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { height: 100%; overflow: hidden; }
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      line-height: 1.7;
-    }
-    .topbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(1rem, 3vw, 2rem);
-      background: rgba(250, 250, 248, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      z-index: 100;
-    }
-    .topbar .course-link {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--fg-subtle);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-    .topbar .course-link:hover { color: var(--fg); }
-    .topbar .progress {
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--fg-subtle);
-      font-variant-numeric: tabular-nums;
-    }
-    .topbar .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--fg);
-      text-decoration: none;
-      padding: 0.4rem 0.85rem;
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      transition: all 0.2s ease;
-    }
-    .topbar .back-btn:hover {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
-    }
-    .topbar .back-btn .arrow { font-size: 0.8em; }
-    .book {
-      position: absolute;
-      top: 52px; left: 0; right: 0; bottom: 56px;
-      overflow: hidden;
-    }
-    .pages {
-      height: 100%;
-      display: flex;
-      transition: transform 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
-      will-change: transform;
-    }
-    .page {
-      flex: 0 0 100%;
-      height: 100%;
-      overflow-y: auto;
-      padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 6vw, 5rem);
-      scrollbar-width: thin;
-      scrollbar-color: rgba(22,22,22,0.2) transparent;
-    }
-    .page::-webkit-scrollbar { width: 6px; }
-    .page::-webkit-scrollbar-thumb { background: rgba(22,22,22,0.2); border-radius: 3px; }
-    .page-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 0.4s ease 0.15s, transform 0.4s ease 0.15s;
-    }
-    .page.active .page-inner {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    h1 {
-      font-size: clamp(1.6rem, 4.8vw, 2.8rem);
-      font-weight: 300;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.5rem;
-    }
-    h2 {
-      font-size: clamp(1.2rem, 3.2vw, 1.8rem);
-      font-weight: 400;
-      line-height: 1.3;
-      letter-spacing: -0.005em;
-      margin-top: clamp(2rem, 6vw, 3.5rem);
-      margin-bottom: 1rem;
-      padding-top: clamp(1rem, 3vw, 1.5rem);
-      border-top: 1px solid var(--border);
-    }
-    h3 {
-      font-size: 0.76rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--fg-subtle);
-      margin-top: 1.5rem;
-      margin-bottom: 0.75rem;
-    }
-    .subtitle {
-      margin-top: 0.5rem;
-      font-size: clamp(0.85rem, 2vw, 0.95rem);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      color: var(--fg-muted);
-    }
-    .module-label {
-      display: inline-block;
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--fg-subtle);
-      margin-bottom: 1rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--border-strong);
-    }
-    .page-number {
-      position: absolute;
-      bottom: clamp(0.5rem, 2vw, 1.2rem);
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--fg-subtle);
-    }
-    p { font-size: clamp(0.95rem, 2.2vw, 1.02rem); color: var(--fg-soft); margin-bottom: 1rem; }
-    p.lead { font-size: clamp(1rem, 2.4vw, 1.1rem); color: var(--fg); line-height: 1.8; text-align: justify; }
-    ul, ol { padding-left: 1.25rem; margin-bottom: 1rem; }
-    li { font-size: clamp(0.92rem, 2.1vw, 1rem); color: var(--fg-soft); margin-bottom: 0.4rem; }
-    blockquote {
-      border-left: 2px solid var(--border-strong);
-      padding: 0.75rem 1.25rem;
-      margin: 1.25rem 0;
-      font-style: italic;
-      color: var(--fg-muted);
-      font-size: clamp(0.9rem, 2vw, 0.98rem);
-      background: rgba(255,255,255,0.3);
-    }
-    blockquote strong, blockquote em { font-style: normal; color: var(--fg); }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1.25rem 0;
-      font-size: clamp(0.85rem, 1.9vw, 0.92rem);
-    }
-    th, td {
-      padding: 0.6rem 0.85rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      font-weight: 500;
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--fg-subtle);
-      background: rgba(22,22,22,0.02);
-    }
-    tr:nth-child(even) td { background: rgba(22,22,22,0.015); }
-    .highlight {
-      background: rgba(22,22,22,0.04);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.25rem;
-      margin: 1.25rem 0;
-    }
-    .highlight p:last-child, .highlight ul:last-child { margin-bottom: 0; }
-    .divider {
-      width: 40px;
-      height: 1px;
-      background: var(--border-strong);
-      margin: 2rem auto;
-    }
-    .nav-controls {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-      background: rgba(250, 250, 248, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      z-index: 99;
-    }
-    .nav-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--fg);
-      transition: all 0.2s ease;
-    }
-    .nav-btn:hover:not(:disabled) {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
-    }
-    .nav-btn:disabled {
-      opacity: 0.25;
-      cursor: not-allowed;
-    }
-    .nav-btn svg { width: 14px; height: 14px; stroke-width: 2; }
-    .page-dots {
-      display: flex;
-      gap: 0.4rem;
-      align-items: center;
-    }
-    .page-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--border-strong);
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    .page-dot.active {
-      background: var(--fg);
-      width: 22px;
-      border-radius: 3px;
-    }
-    .click-zone {
-      position: fixed;
-      top: 52px;
-      bottom: 56px;
-      width: 15%;
-      cursor: pointer;
-      z-index: 50;
-    }
-    .click-zone.prev { left: 0; }
-    .click-zone.next { right: 0; }
-    .click-zone:hover { background: rgba(22,22,22,0.02); }
-    .cover {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      height: 100%;
-      text-align: center;
-    }
-    .cover .module-label { display: inline-block; }
-    .cover h1 { font-weight: 200; letter-spacing: -0.02em; }
-    .cover .divider { margin: 2rem auto; }
-    @media (max-width: 640px) {
-      .page { padding: 1.5rem 1.25rem; }
-      .click-zone { width: 25%; }
-    }
-
-    /* ---------- Narration player ---------- */
-    .narration {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin: 0 0 1.5rem;
-      padding: 0.55rem 0.9rem;
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      background: rgba(255,255,255,0.4);
-      max-width: 340px;
-    }
-    .cover .narration { margin: 1.75rem auto 0; }
-    .narration .n-play {
-      flex: 0 0 30px;
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--fg);
-      background: var(--fg);
-      color: var(--bg);
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: opacity 0.2s ease;
-    }
-    .narration .n-play:hover { opacity: 0.8; }
-    .narration .n-play svg { width: 12px; height: 12px; }
-    .narration .n-track {
-      flex: 1;
-      height: 3px;
-      background: var(--border-strong);
-      border-radius: 2px;
-      cursor: pointer;
-      position: relative;
-    }
-    .narration .n-fill {
-      position: absolute; left: 0; top: 0; bottom: 0;
-      width: 0%;
-      background: var(--fg);
-      border-radius: 2px;
-    }
-    .narration .n-time {
-      font-size: 0.66rem;
-      letter-spacing: 0.06em;
-      color: var(--fg-subtle);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .narration .n-label {
-      font-size: 0.62rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--fg-subtle);
-      white-space: nowrap;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FB5807P · Module 01 · 引言｜AI 困局">
+  <title>引言｜AI 困局 | FB5807P</title>
+  <link rel="stylesheet" href="course-assets/course.css">
+  <script src="course-assets/slides.js" defer></script>
 </head>
-<body>
-
-<div class="topbar">
-  <a class="course-link" href="course.html">← FB5807P</a>
-  <span class="progress" id="progress">1 / 7</span>
-  <a class="back-btn" href="course.html"><span class="arrow">←</span> Back to Course</a>
-</div>
-
-<div class="book">
-  <div class="pages" id="pages">
-
-    <div class="page active" data-index="0">
-      <div class="page-inner cover">
-        <span class="module-label">Module 01</span>
-        <h1>引言：AI困局</h1>
-        <p class="subtitle">The AI Dilemma — Hype vs. Reality</p>
-        <div class="divider"></div>
-        <p>三年前，MaaS 席卷全球。今天，我们需要直面一个更复杂的问题：<br/>技术爆发了，但商业准备好了吗？人类准备好了吗？</p>
-        <span class="page-number">01</span>
-      </div>
+<body class="deck">
+  <header class="deck-bar">
+    <a class="deck-brand" href="course.html">FB5807P · 课程首页</a>
+    <div class="deck-actions">
+      <a class="button" href="module02-information-systems-research.html">模块 02</a>
+      <button class="button" id="fullscreen" type="button" hidden>全屏</button>
     </div>
-
-    <div class="page" data-index="1">
-      <div class="page-inner">
-        <span class="module-label">01 · MaaS 回顾</span>
-        <h1>Model as a Service</h1>
-        <p class="subtitle">三年过去，What Happened?</p>
-        <h2>从概念到现实</h2>
-        <p>2022–2023 年，MaaS 成为 AI 商业化的核心叙事。核心理念很简单：像使用云服务器一样，按需调用大模型能力，无需自建基础设施。</p>
-        <h2>市场规模与格局</h2>
-        <p>根据 Menlo Ventures 2025 年中报告，企业级 LLM 支出在 <strong>6 个月内翻倍</strong>，从 $35 亿增至 $84 亿。</p>
-        <div class="highlight">
-          <p><strong>全球格局：</strong></p>
-          <ul>
-            <li>Anthropic 以 <strong>32%</strong> 市场份额超越 OpenAI 成为企业首选</li>
-            <li>OpenAI 从 2023 年的 50% 降至 <strong>25%</strong></li>
-            <li>Google Gemini 占据 <strong>20%</strong></li>
-            <li><strong>87%</strong> 的企业工作负载运行在闭源模型上</li>
-          </ul>
-        </div>
-        <p>中国市场同样爆发：IDC 数据显示，2025 年上半年中国 MaaS 市场规模达 <strong>129 亿元人民币</strong>，同比增长 <strong>42%</strong>。</p>
-        <h2>Token 调用量的爆发</h2>
-        <p>字节跳动火山引擎的豆包大模型日均调用量超过 <strong>100 万亿 tokens</strong>，跻身全球前三。阿里云目标：五年内云与 AI 商业化年收入突破 <strong>1000 亿美元</strong>。</p>
-        <h2>冷静期的启示</h2>
-        <ul>
-          <li>为什么 Anthropic 能超越 OpenAI？</li>
-          <li>MaaS 的壁垒在哪里？</li>
-          <li>未来会是赢家通吃，还是多模型共存？</li>
-        </ul>
-        <span class="page-number">02</span>
+  </header>
+  <main class="stage">
+    <section class="slide cover" id="start" tabindex="-1">
+      <div>
+        <p class="eyebrow">MODULE 01 · THE AI DILEMMA</p>
+        <h1>引言｜AI 困局</h1>
+        <p class="lead">模型可以按需调用。企业如何判断哪些任务值得部署、员工会不会用，以及效果如何验证？</p>
       </div>
-    </div>
-
-    <div class="page" data-index="2">
-      <div class="page-inner">
-        <span class="module-label">02 · 大语言模型</span>
-        <h1>从工具到智能体</h1>
-        <p class="subtitle">AI 的演化焦点与智能涌现</p>
-        <h2>AI 研究的演化</h2>
-        <table>
-          <tr><th>阶段</th><th>核心范式</th><th>代表技术</th></tr>
-          <tr><td>早期 AI</td><td>基于规则的专家系统</td><td>MYCIN、DENDRAL</td></tr>
-          <tr><td>机器学习</td><td>自动规划与自动编程</td><td>决策树、SVM</td></tr>
-          <tr><td>深度学习</td><td>深度神经网络</td><td>CNN、RNN/LSTM</td></tr>
-          <tr><td>大模型时代</td><td>大规模预训练 + Prompting</td><td>LLM、多模态基础模型</td></tr>
-        </table>
-        <h2>智能涌现 · Emergence</h2>
-        <blockquote>
-          <strong>Emergence is when quantitative changes in a system result in qualitative changes in behavior.</strong><br/>
-          涌现是指一个系统的量的变化导致行为的质的变化。
-        </blockquote>
-        <p>Wei et al. (2022) 的经典定义：<em>一种在小型模型中不存在，但在大型模型中出现、且无法通过 scaling law 外推预测的能力</em>。</p>
-        <p>关键观察：<strong>当参数数量达到 1000 亿规模时，某些任务上的准确率出现突然提升</strong>。</p>
-        <h2>涌现机制的最新研究</h2>
-        <ul>
-          <li><strong>ICLR 2025</strong>：困难问题呈 U-shaped scaling，简单问题呈 inverted-U scaling</li>
-          <li><strong>Nature Machine Intelligence 2025</strong>：清华 + OpenBMB 提出"能力密度"概念</li>
-        </ul>
-        <h2>GPT 3.5 的自白</h2>
-        <blockquote>
-          『大模型本身并没有智能，它只是一个庞大的参数空间……它通过学习数据中的模式和规律来实现预测和分类等任务。』
-        </blockquote>
-        <span class="page-number">03</span>
+      <div class="cover-panel">
+        <p class="eyebrow">本节要回答</p>
+        <ol>
+          <li>模型服务怎样进入业务流程？</li>
+          <li>同一个模型为什么能帮一个任务，也能拖累另一个？</li>
+          <li>系统出错后，人会怎样调整对它的信任？</li>
+        </ol>
       </div>
-    </div>
+    </section>
 
-    <div class="page" data-index="3">
-      <div class="page-inner">
-        <span class="module-label">03 · 行业落地</span>
-        <h1>AI 带飞？</h1>
-        <p class="subtitle">大模型落地的真实图景</p>
-        <h2>一个实用的四问框架</h2>
-        <div class="highlight">
-          <ul>
-            <li><strong>什么场景？</strong></li>
-            <li><strong>什么产品？</strong></li>
-            <li><strong>如何落地？</strong></li>
-            <li><strong>效果如何？</strong></li>
-          </ul>
-        </div>
-        <h2>常见陷阱</h2>
-        <ul>
-          <li><strong>PoC → Production 鸿沟</strong>：Demo 惊艳，生产环境问题百出</li>
-          <li><strong>数据治理欠债</strong>：模型效果瓶颈最终是训练数据不够好</li>
-          <li><strong>ROI 模糊</strong>：短期成本上升，长期价值难以量化</li>
-          <li><strong>组织阻力</strong>：技术团队兴奋，业务团队观望，管理层焦虑</li>
-        </ul>
-        <div class="divider"></div>
-        <p class="lead">这是一门关于<strong>管理</strong>的课程，不是关于技术的课程。核心问题不是"AI 能做什么"，而是 <strong>"管理者应该如何面对 AI"</strong>。</p>
-        <span class="page-number">04</span>
+    <section class="slide" id="maas" tabindex="-1">
+      <p class="eyebrow">部署 · MODEL AS A SERVICE</p>
+      <h2>MaaS 降低了什么门槛？</h2>
+      <p>模型即服务（MaaS）把模型能力作为服务提供。企业可以用 API 按需调用，把能力嵌进已有产品或流程。</p>
+      <div class="grid">
+        <article class="card"><h3>供应商提供</h3><p>模型、托管推理和接口。费用可随用量、模型和服务等级变化。</p></article>
+        <article class="card"><h3>企业仍要设计</h3><p>连接业务数据、评估质量、设置权限与人工复核，并计算部署和运行成本。</p></article>
       </div>
-    </div>
+      <div class="prompt"><strong>供应商比较</strong>　报价相同时，实时客服可能更看重响应速度，连接多个内部系统的流程则更看重接入成本。</div>
+      <p class="sources">行业背景可参照 2025 年中发布的市场调研。<a href="https://menlovc.com/wp-content/uploads/2025/11/menlo_ventures_mid-year_llm_report-2025.pdf">Menlo Ventures · 2025 年中市场报告</a></p>
+    </section>
 
-    <div class="page" data-index="4">
-      <div class="page-inner">
-        <span class="module-label">04 · 人机协作</span>
-        <h1>算法信任的动态研究</h1>
-        <p class="subtitle">从 MBA 入学预测场景说起</p>
-        <h2>研究场景</h2>
-        <p>每年超过 10,000 份 MBA 申请，不到 400 份进入面试。AI 提供预测建议，人类最终拍板。</p>
-        <h2>研究发现</h2>
-        <table>
-          <tr><th>发现</th><th>具体表现</th></tr>
-          <tr><td>基础信任相同</td><td>一开始愿意参考 AI 建议的程度差异不大</td></tr>
-          <tr><td>训练效应</td><td>有反馈时，人越来越相信自己的判断</td></tr>
-          <tr><td>自信膨胀</td><td>AI 让人对自己更自信，尤其无反馈时</td></tr>
-          <tr><td>错误敏感</td><td>对算法错误格外敏感，会被放大</td></tr>
-          <tr><td>效果溢出</td><td>对某领域的信任溢出到其他领域</td></tr>
-          <tr><td>合作效果</td><td>人机合理组合可能超越任何单一一方</td></tr>
-        </table>
-        <h2>核心启示</h2>
-        <p>信任不是静态属性，而是 <strong>动态建构的过程</strong>。管理者需要设计信任建立的机制，而不是假设"算法更优就会被采纳"。</p>
-        <span class="page-number">05</span>
+    <section class="slide" id="capability" tabindex="-1">
+      <p class="eyebrow">能力 · 从大模型到智能体</p>
+      <h2>任务表现会随测量方式改变</h2>
+      <div class="grid">
+        <article class="card"><h3>研究中的「涌现」</h3><p>Wei 等报告，部分任务得分随模型规模突然上升。Schaeffer 等发现，采用全对才得分的指标，可能把渐进改善显示成跳跃。</p></article>
+        <article class="card"><h3>从回答到执行</h3><p>同一个模型可以只生成邮件草稿，也可以在应用中查订单、调用工具和发出邮件。后一种用法需要设定可执行的动作、审批点和异常转接。</p></article>
       </div>
-    </div>
+      <div class="prompt"><strong>售后邮件的评估指标</strong>　可分别衡量请求分类是否正确、回复是否符合订单事实，以及客户问题最终是否解决。</div>
+      <p class="sources"><a href="https://research.google/pubs/emergent-abilities-of-large-language-models/">Wei 等 (2022) · 涌现能力</a><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/adc98a266f45005c403b8311ca7e8bd7-Abstract-Conference.html">Schaeffer 等 (2023) · 测量方式</a></p>
+    </section>
 
-    <div class="page" data-index="5">
-      <div class="page-inner">
-        <span class="module-label">05 · 算法厌恶</span>
-        <h1>为什么人们抵触算法？</h1>
-        <p class="subtitle">Dietvorst, Simmons & Massey (2015)</p>
-        <h2>经典研究</h2>
-        <blockquote>
-          <strong>核心发现</strong>：即使算法表现更优，人们也不会理性地选择算法。看过算法执行的被试，对算法的信心更低，更倾向于选择一个更差的人类预测者。
-        </blockquote>
-        <h2>为什么会厌恶？</h2>
-        <div class="highlight">
-          <ul>
-            <li><strong>认知层面</strong>：对算法的误解、对准确性的担忧</li>
-            <li><strong>透明性</strong>：黑箱让人不安</li>
-            <li><strong>情感层面</strong>：算法剥夺成就感、自我效能感</li>
-            <li><strong>责任归属</strong>：道德与法律困境谁来负责？</li>
-          </ul>
-        </div>
-        <h2>破解之道</h2>
-        <blockquote>
-          <strong>让人们能够（哪怕略微）修改算法的输出，就能显著提升使用意愿。</strong>
-        </blockquote>
-        <p>人们真正想要的不是更准确的算法，而是 <strong>对决策 outcome 的控制感</strong>。</p>
-        <h2>数字人：内容 > 形式</h2>
-        <p>Seymour et al. (2025, ISR) 核心发现：<strong>交互内容的质量比外观拟真度更能塑造用户体验</strong>。</p>
-        <span class="page-number">06</span>
+    <section class="slide" id="adoption" tabindex="-1">
+      <p class="eyebrow">落地 · 试点设计</p>
+      <h2>用四个问题审视一个 AI 项目</h2>
+      <ul class="rows">
+        <li><strong>什么场景？</strong><span>先处理高频、可复核的配送进度查询。价格争议和退款另设流程。</span></li>
+        <li><strong>什么产品？</strong><span>坐席助手从经批准的知识库取资料，写出带出处的回复草稿。</span></li>
+        <li><strong>如何落地？</strong><span>定义人工确认和转接条件。选定对照流程，再分批试点。</span></li>
+        <li><strong>效果如何？</strong><span>同时量度处理时间、一次解决率、错误率和复核成本。分任务、分员工经验看结果。</span></li>
+      </ul>
+      <div class="prompt">在一项涉及 5,172 名坐席的客服实地研究中，引入 AI 后，每小时解决的问题数平均增加约 <strong>15%</strong>。影响因员工而异。</div>
+      <p class="sources"><a href="https://doi.org/10.1093/qje/qjae044">Brynjolfsson、Li 与 Raymond (2025) · Generative AI at Work</a></p>
+    </section>
+
+    <section class="slide" id="trust" tabindex="-1">
+      <p class="eyebrow">人机协作 · 校准信任</p>
+      <h2>人怎样调整对 AI 建议的信任？</h2>
+      <p class="lead">在 MBA 招生案例中，参与者预测申请者能否通过入学考试。观察到模型漏判后，参与者可能改变给算法建议的权重。</p>
+      <div class="grid">
+        <article class="card"><h3>记录采纳</h3><p>分别记录看见建议前的判断、看见后的选择与信心。事后核对人、算法和组合分别在哪类任务上出错。</p></article>
+        <article class="card"><h3>设计反馈</h3><p>按任务类型给出反馈，并记录人工覆核理据。观察使用者是否在系统可靠时适度依赖，在证据不足时主动核验。</p></article>
       </div>
-    </div>
+      <details><summary>案例关注的研究问题</summary><p>研究关注参与者是否随着练习更相信自己的判断，以及看不到成绩反馈时，自信和对算法错误的敏感度怎样变化。另一个研究问题是信任是否会跨任务迁移。</p></details>
+      <p class="sources">任务差异的另一项实地研究见 <a href="https://aiinstitute.hbs.edu/navigating-the-jagged-technological-frontier/">Dell’Acqua 等 (2023) · 参差的技术边界</a></p>
+    </section>
 
-    <div class="page" data-index="6">
-      <div class="page-inner">
-        <span class="module-label">本章小结</span>
-        <h1>穿越迷雾</h1>
-        <p class="subtitle">五个核心管理洞察</p>
-        <div class="highlight">
-          <h3>01 · 技术能力 ≠ 商业采纳</h3>
-          <p>技术成熟度曲线在管理层面有一个滞后。</p>
-        </div>
-        <div class="highlight">
-          <h3>02 · 智能涌现带来新范式</h3>
-          <p>未来的竞争是 <strong>"会用 AI 的人 vs 不会用的人"</strong>。</p>
-        </div>
-        <div class="highlight">
-          <h3>03 · 信任是动态建构的</h3>
-          <p>算法信任 <strong>建立慢、破坏快</strong>。</p>
-        </div>
-        <div class="highlight">
-          <h3>04 · 算法厌恶不是非理性</h3>
-          <p>设计出让人愿意信任和愿意使用的人机协作机制。</p>
-        </div>
-        <div class="highlight">
-          <h3>05 · 内容 > 形式</h3>
-          <p>先排查内容质量和交互设计，不要盲目追求更逼真的数字人。</p>
-        </div>
-        <div class="divider"></div>
-        <p>这些洞察将贯穿后续模块，帮助我们理解数字化转型中的关键管理问题。</p>
-        <span class="page-number">07</span>
+    <section class="slide" id="aversion" tabindex="-1">
+      <p class="eyebrow">研究案例 · ALGORITHM AVERSION</p>
+      <h2>看到算法犯错，为什么就不用了？</h2>
+      <div class="grid">
+        <article class="card"><span class="meta">2015 · 五项预测实验</span><h3>观察到错误会改变选择</h3><p>看到算法出错后，参与者更容易放弃算法。有些人即便看见算法整体表现更好，仍选择依靠人的预测。</p></article>
+        <article class="card"><span class="meta">2018 · 后续预测实验</span><h3>允许小幅修改会改变使用意愿</h3><p>给参与者保留有限的调整空间，即使只能改一点，也能提高使用算法预测的意愿。</p></article>
       </div>
-    </div>
+      <details><summary>应用示例 · 门店补货</summary><p>比较经理有无修改权限时的采纳率和预测误差，可以分别判断使用是否增加、预测效果是否改善。</p></details>
+      <p class="sources"><a href="https://doi.org/10.1037/xge0000033">Dietvorst、Simmons 与 Massey (2015) · 算法厌恶</a><a href="https://doi.org/10.1287/mnsc.2016.2643">Dietvorst 等 (2018) · 可修改的预测</a></p>
+    </section>
 
-  </div>
-</div>
+    <section class="slide" id="digital-humans" tabindex="-1">
+      <p class="eyebrow">界面设计 · 数字人客服</p>
+      <h2>客服数字人，应该先改哪一项？</h2>
+      <p>Seymour 等研究了四种数字人实现，包括实验中由真人操控、让参与者以为由 AI 操控的数字人。</p>
+      <div class="grid">
+        <article class="card"><h3>研究观察</h3><p>参与者总体更喜欢视频中的真人客服。在后两项研究中，控制视觉保真度后，作者没有发现真人与数字人之间的差异证据。</p></article>
+        <article class="card"><h3>课堂应用</h3><p>对于退换货客服，分别测试回答质量和呈现方式。再比较一次解决率、主观信任，以及需要人工接手的次数。</p></article>
+      </div>
+      <p class="sources"><a href="https://doi.org/10.1287/isre.2022.0203">Seymour 等 (2025) · Information Systems Research</a></p>
+    </section>
 
-<div class="click-zone prev" id="prevZone"></div>
-<div class="click-zone next" id="nextZone"></div>
-
-<div class="nav-controls">
-  <button class="nav-btn" id="prevBtn" aria-label="Previous">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="15 18 9 12 15 6"/></svg>
-  </button>
-  <div class="page-dots" id="dots"></div>
-  <button class="nav-btn" id="nextBtn" aria-label="Next">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 18 15 12 9 6"/></svg>
-  </button>
-</div>
-
-<script>
-  (function() {
-    const pages = document.querySelectorAll('.page');
-    const pagesContainer = document.getElementById('pages');
-    const progressEl = document.getElementById('progress');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const prevZone = document.getElementById('prevZone');
-    const nextZone = document.getElementById('nextZone');
-    const dotsContainer = document.getElementById('dots');
-    let currentPage = 0;
-    const totalPages = pages.length;
-
-    // ---------- Narration players ----------
-    const narrationFiles = [
-      'page1-cover', 'page2-maas', 'page3-llm', 'page4-adoption',
-      'page5-trust', 'page6-aversion', 'page7-summary'
-    ];
-    const players = [];
-    const fmtTime = s => {
-      if (!isFinite(s)) return '0:00';
-      const m = Math.floor(s / 60), sec = Math.floor(s % 60);
-      return m + ':' + String(sec).padStart(2, '0');
-    };
-
-    pages.forEach((page, i) => {
-      const audio = new Audio('audio/module01/' + narrationFiles[i] + '.wav');
-      audio.preload = 'none';
-
-      const wrap = document.createElement('div');
-      wrap.className = 'narration';
-      wrap.innerHTML =
-        '<button class="n-play" aria-label="Play narration">' +
-          '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
-        '</button>' +
-        '<span class="n-label">Narration</span>' +
-        '<div class="n-track"><div class="n-fill"></div></div>' +
-        '<span class="n-time">0:00</span>';
-
-      const playBtn = wrap.querySelector('.n-play');
-      const track = wrap.querySelector('.n-track');
-      const fill = wrap.querySelector('.n-fill');
-      const time = wrap.querySelector('.n-time');
-      const iconPlay = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-      const iconPause = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
-
-      playBtn.addEventListener('click', () => {
-        if (audio.paused) {
-          players.forEach(p => { if (p.audio !== audio) { p.audio.pause(); } });
-          audio.play();
-        } else {
-          audio.pause();
-        }
-      });
-      audio.addEventListener('play', () => { playBtn.innerHTML = iconPause; });
-      audio.addEventListener('pause', () => { playBtn.innerHTML = iconPlay; });
-      audio.addEventListener('ended', () => { playBtn.innerHTML = iconPlay; });
-      audio.addEventListener('timeupdate', () => {
-        if (audio.duration) {
-          fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
-          time.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(audio.duration);
-        }
-      });
-      audio.addEventListener('loadedmetadata', () => {
-        time.textContent = '0:00 / ' + fmtTime(audio.duration);
-      });
-      track.addEventListener('click', e => {
-        const rect = track.getBoundingClientRect();
-        if (audio.duration) {
-          audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
-        }
-      });
-
-      // Insert player: after module-label for content pages, before divider for cover
-      const inner = page.querySelector('.page-inner');
-      const label = inner.querySelector('.module-label');
-      if (page.querySelector('.cover')) {
-        const divider = inner.querySelector('.divider');
-        inner.insertBefore(wrap, divider);
-      } else if (label) {
-        label.insertAdjacentElement('afterend', wrap);
-      }
-      players.push({ audio, btn: playBtn, iconPlay });
-    });
-
-    pages.forEach((_, i) => {
-      const dot = document.createElement('div');
-      dot.className = 'page-dot' + (i === 0 ? ' active' : '');
-      dot.addEventListener('click', () => goTo(i));
-      dotsContainer.appendChild(dot);
-    });
-    const dots = document.querySelectorAll('.page-dot');
-    function updateUI() {
-      pagesContainer.style.transform = 'translateX(-' + (currentPage * 100) + '%)';
-      // Pause narrations on non-active pages
-      players.forEach((p, i) => { if (i !== currentPage) p.audio.pause(); });
-      pages.forEach((p, i) => { p.classList.toggle('active', i === currentPage); });
-      dots.forEach((d, i) => { d.classList.toggle('active', i === currentPage); });
-      progressEl.textContent = (currentPage + 1) + ' / ' + totalPages;
-      prevBtn.disabled = currentPage === 0;
-      nextBtn.disabled = currentPage === totalPages - 1;
-    }
-    function goTo(index) { if (index < 0 || index >= totalPages) return; currentPage = index; updateUI(); }
-    prevBtn.addEventListener('click', () => goTo(currentPage - 1));
-    nextBtn.addEventListener('click', () => goTo(currentPage + 1));
-    prevZone.addEventListener('click', () => goTo(currentPage - 1));
-    nextZone.addEventListener('click', () => goTo(currentPage + 1));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') goTo(currentPage + 1);
-      else if (e.key === 'ArrowLeft') goTo(currentPage - 1);
-      else if (e.key === 'Home') goTo(0);
-      else if (e.key === 'End') goTo(totalPages - 1);
-    });
-    let touchStartX = 0;
-    document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
-    document.addEventListener('touchend', e => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 50) { diff > 0 ? goTo(currentPage + 1) : goTo(currentPage - 1); }
-    });
-    updateUI();
-  })();
-</script>
+    <section class="slide" id="narration" tabindex="-1">
+      <p class="eyebrow">MODULE 01 · AI 困局</p>
+      <h2>语音讲解</h2>
+      <p class="meta">录音中的市场数字对应录制时点。</p>
+      <div class="grid three">
+        <div class="card"><h3>开场</h3><audio controls preload="none" src="audio/module01/page1-cover.wav" aria-label="开场录音"></audio></div>
+        <div class="card"><h3>MaaS</h3><audio controls preload="none" src="audio/module01/page2-maas.wav" aria-label="MaaS 录音"></audio></div>
+        <div class="card"><h3>大语言模型</h3><audio controls preload="none" src="audio/module01/page3-llm.wav" aria-label="大语言模型录音"></audio></div>
+        <div class="card"><h3>落地</h3><audio controls preload="none" src="audio/module01/page4-adoption.wav" aria-label="落地录音"></audio></div>
+        <div class="card"><h3>算法信任</h3><audio controls preload="none" src="audio/module01/page5-trust.wav" aria-label="算法信任录音"></audio></div>
+        <div class="card"><h3>算法厌恶</h3><audio controls preload="none" src="audio/module01/page6-aversion.wav" aria-label="算法厌恶录音"></audio></div>
+        <div class="card"><h3>小结</h3><audio controls preload="none" src="audio/module01/page7-summary.wav" aria-label="小结录音"></audio></div>
+      </div>
+      <a class="module-link" href="module02-information-systems-research.html">继续学习模块 02 · 信息系统研究</a>
+    </section>
+  </main>
+  <nav class="deck-controls" aria-label="幻灯片导航" hidden>
+    <button class="button" id="previous" type="button">上一页</button>
+    <label><select id="slide-picker" aria-label="跳转到幻灯片"></select></label>
+    <span class="slide-progress" id="slide-progress" aria-live="polite"></span>
+    <button class="button" id="next" type="button">下一页</button>
+  </nav>
 </body>
 </html>

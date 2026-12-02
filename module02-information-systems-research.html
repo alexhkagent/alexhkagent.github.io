@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FB5807P · Module 02 · 信息系统研究">
+  <title>信息系统研究 | FB5807P</title>
+  <link rel="stylesheet" href="course-assets/course.css">
+  <script src="course-assets/slides.js" defer></script>
+</head>
+<body class="deck">
+  <header class="deck-bar">
+    <a class="deck-brand" href="course.html">FB5807P · 课程首页</a>
+    <div class="deck-actions">
+      <a class="button" href="module01-intro-ai-dilemma.html">模块 01</a>
+      <button class="button" id="fullscreen" type="button" hidden>全屏</button>
+    </div>
+  </header>
+  <main class="stage">
+    <section class="slide cover" id="start" tabindex="-1">
+      <div>
+        <p class="eyebrow">MODULE 02 · INFORMATION SYSTEMS RESEARCH</p>
+        <h1>信息系统研究</h1>
+        <p class="lead">从企业里的一台电脑，到市场里的生成式 AI。每一轮技术普及，都带来一组新的管理问题。</p>
+      </div>
+      <div class="cover-panel">
+        <p class="eyebrow">本节要回答</p>
+        <ol>
+          <li>信息系统学科如何从「造和用」扩展到市场和社会？</li>
+          <li>搜索改变了我们记住什么吗？</li>
+          <li>为什么有人愿意采用新技术，有人很快就放弃？</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="slide" id="timeline" tabindex="-1">
+      <p class="eyebrow">学科地图</p>
+      <h2>信息系统的「造和用」</h2>
+      <p>管理信息系统（MIS）是一门相对年轻的学科。信息系统研究（ISR）借用心理学、经济学、组织理论与计算方法，研究技术如何被设计、使用，以及它如何改变组织、市场和社会。</p>
+      <ol class="timeline">
+        <li><span class="meta">1980 年代起</span><br><a href="#pc">微机与企业系统</a></li>
+        <li><span class="meta">1990 年代末起</span><br><a href="#markets">电子市场与平台</a></li>
+        <li><span class="meta">1990 年代至 2000 年代</span><br><a href="#value">IT 投资与组织互补性</a></li>
+        <li><span class="meta">2000 年代起</span><br><a href="#social">社交媒体与大众协作</a></li>
+        <li><span class="meta">约 2010 年起</span><br><a href="#mobile">移动、数据与智能应用</a></li>
+        <li><span class="meta">2022 年末至 2023 年起</span><br><a href="#genai">生成式 AI</a></li>
+      </ol>
+      <p class="sources">各条研究线相互重叠。主要期刊包括 <a href="https://misq.umn.edu/">MIS Quarterly</a><a href="https://pubsonline.informs.org/journal/isre">Information Systems Research</a><a href="https://www.cambridge.org/core/journals/business-history-review/article/inventing-information-systems-the-systems-men-and-the-computer-19501968/FA4928B09664528120ABF4FBC709A89A">早期学科史</a></p>
+    </section>
+
+    <section class="slide" id="pc" tabindex="-1">
+      <p class="eyebrow">1980 年代起 · 微机与企业系统</p>
+      <h2>员工会用吗？业务怎么跑？</h2>
+      <div class="grid">
+        <article class="card"><h3>用 · 技术接受</h3><p>1981 年 IBM PC 上市，企业逐步把计算搬到员工桌面。Davis 的相关研究场景在 IBM Canada：112 名员工评价由大型机终端访问的邮件和编辑器。该研究用感知有用性和感知易用性解释技术接受。</p></article>
+        <article class="card"><h3>造 · ERP 实施</h3><p><strong>Business Process Design</strong> 是业务流程设计。改造既有流程时称 <strong>Business Process Redesign</strong>。跨部门彻底重构时常用 <strong>Business Process Reengineering（BPR）</strong>。</p></article>
+      </div>
+      <div class="prompt"><strong>例 · 订单到收款。</strong> 销售接单后，谁查库存、谁批准例外、什么时候开票？把这些规则和责任设计清楚，才能配置 ERP。</div>
+      <p class="sources"><a href="https://www.ibm.com/history/personal-computer">IBM · PC 历史</a><a href="https://doi.org/10.2307/249008">Davis (1989) · TAM</a><a href="https://hbr.org/1998/07/putting-the-enterprise-into-the-enterprise-system">Davenport (1998) · 企业系统</a><a href="https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate">Hammer (1990) · BPR</a></p>
+    </section>
+
+    <section class="slide" id="markets" tabindex="-1">
+      <p class="eyebrow">1990 年代末起 · 电子市场与平台</p>
+      <h2>比价更容易，为什么仍有价差？</h2>
+      <ul class="rows">
+        <li><strong>搜索成本</strong><span>Bakos 用模型说明电子市场如何降低买家的信息搜寻成本，并改变竞争与市场配置。</span></li>
+        <li><strong>价格离散</strong><span>Brynjolfsson 与 Smith 发现，网上书籍和 CD 的价格总体较低，同类商品仍有价差。品牌和信任是可能解释，运费和服务也值得比较。</span></li>
+        <li><strong>双边市场与平台治理</strong><span>平台要同时吸引买卖双方。定价结构影响两边是否加入，接口、准入和治理规则影响生态怎样演化。</span></li>
+      </ul>
+      <div class="prompt"><strong>价格离散示例</strong>　两家店卖同一商品，仍可能相差 20 元。更快的配送和更可信的售后服务，都可能提高顾客的支付意愿。</div>
+      <p class="sources"><a href="https://doi.org/10.1287/mnsc.43.12.1676">Bakos (1997) · 搜索成本</a><a href="https://doi.org/10.1287/mnsc.46.4.563.12061">Brynjolfsson 与 Smith (2000) · 价格离散</a><a href="https://doi.org/10.1162/154247603322493212">Rochet 与 Tirole (2003) · 双边市场</a><a href="https://doi.org/10.1287/isre.1100.0323">Tiwana 等 (2010) · 平台治理</a></p>
+    </section>
+
+    <section class="slide" id="value" tabindex="-1">
+      <p class="eyebrow">与电子市场研究并行 · IT 战略</p>
+      <h2>IT 投资怎样变成业务价值？</h2>
+      <div class="flow" aria-label="从投入到业务结果"><span>IT 投入</span> → <span>流程调整与人员能力</span> → <span>可衡量的业务结果</span></div>
+      <p class="lead">组织互补性解释技术怎样与流程、技能配合。资源基础观强调，企业还需要能够调动基础设施、人才与知识的 IT 能力。</p>
+      <div class="grid">
+        <article class="card"><h3>投资</h3><p>零售商引入实时库存系统，让门店看见即将出现的缺货。</p></article>
+        <article class="card"><h3>配套改变</h3><p>调整补货权限、训练员工、统一商品数据。用缺货率和库存周转检验有没有创造价值。</p></article>
+      </div>
+      <p class="sources"><a href="https://www.aeaweb.org/articles?id=10.1257/jep.14.4.23">Brynjolfsson 与 Hitt (2000) · IT、组织转型与绩效</a><a href="https://aisel.aisnet.org/misq/vol24/iss1/7/">Bharadwaj (2000) · IT 能力与资源基础观</a></p>
+    </section>
+
+    <section class="slide" id="social" tabindex="-1">
+      <p class="eyebrow">2000 年代起 · 社交媒体与大众协作</p>
+      <h2>谁生产信息？谁组织创新？</h2>
+      <div class="grid">
+        <article class="card"><h3>在线口碑</h3><p>顾客既是信息接收者，也是评价和经验的生产者。平台的评分、验证和展示规则影响反馈机制能否建立信任。</p></article>
+        <article class="card"><h3>基于公地的同侪生产</h3><p>开源社区把工作拆成可认领的小任务。分散的贡献者提交补丁，维护者通过审核与合并把成果组装起来。</p></article>
+      </div>
+      <div class="prompt"><strong>大众创新示例</strong>　企业可让用户提交产品创意，再由产品团队筛选、整合，并负责后续维护。</div>
+      <p class="sources"><a href="https://doi.org/10.1287/mnsc.49.10.1407.17308">Dellarocas (2003) · 在线口碑</a><a href="https://doi.org/10.2307/1562247">Benkler (2002) · 同侪生产</a><a href="https://doi.org/10.1287/isre.1100.0322">Yoo 等 (2010) · 数字创新的组织逻辑</a></p>
+    </section>
+
+    <section class="slide" id="mobile" tabindex="-1">
+      <p class="eyebrow">约 2010 年起 · 移动、数据与智能应用</p>
+      <h2>从随时联网到细粒度观测</h2>
+      <ul class="rows">
+        <li><strong>移动与本地服务</strong><span>定位、移动网络和支付让附近搜索、即时配送与按需出行成为可能。Ghose 等的研究发现，手机场景中结果顺位和距离与点击行为的关系更强。</span></li>
+        <li><strong>数据与算力</strong><span>交易、点击、位置与物联网传感器持续留下记录。可用数据、算力和算法共同推动需求预测、视觉质检等应用。</span></li>
+        <li><strong>社会影响</strong><span>同一套传感和分析工具可以帮助企业减少能耗，也扩大了对员工和消费者的观测。谁能访问数据、用于什么目的，成为治理问题。</span></li>
+      </ul>
+      <p class="sources"><a href="https://doi.org/10.1287/isre.1120.0453">Ghose 等 (2013) · 移动搜索</a><a href="https://doi.org/10.1257/aer.p20161016">Brynjolfsson 与 McElheran (2016) · 数据驱动决策</a><a href="https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf">Krizhevsky 等 (2012) · ImageNet</a><a href="https://www.jstor.org/stable/i20721409">MIS Quarterly (2010) · 信息系统与可持续性</a><a href="https://doi.org/10.2753/MIS0742-1222240109">Tarafdar 等 (2007) · 技术压力</a></p>
+    </section>
+
+    <section class="slide" id="genai" tabindex="-1">
+      <p class="eyebrow">2022 年末至 2023 年起 · 生成式 AI</p>
+      <h2>当系统也能起草、建议和执行</h2>
+      <p>ChatGPT 于 2022 年末公开发布。2023 年前后，生成式 AI 的快速扩散把研究问题扩展到组织设计、商业模式和市场效率。</p>
+      <div class="grid three">
+        <article class="card"><h3>组织设计</h3><p>AI 起草、员工复核。任务如何重分配？Noy 与 Zhang 的写作实验考察了耗时和质量，客服实地研究进一步观察了部署后的工作表现。</p></article>
+        <article class="card"><h3>商业模式</h3><p>内容和专业服务的生产成本变化后，企业按时间、交付结果还是订阅收费？</p></article>
+        <article class="card"><h3>市场效率</h3><p>买卖双方更容易搜集和处理信息时，搜索成本会下降多少？验证成本会不会提高？Hui 等发现，生成式 AI 推出后，受影响较大的自由职业者在一个平台上的订单和收入下降。</p></article>
+      </div>
+      <p class="sources"><a href="https://openai.com/index/chatgpt/">OpenAI (2022) · ChatGPT</a><a href="https://doi.org/10.1126/science.adh2586">Noy 与 Zhang (2023) · 写作实验</a><a href="https://doi.org/10.1093/qje/qjae044">Brynjolfsson 等 (2025) · 客服场景</a><a href="https://doi.org/10.1287/orsc.2023.18441">Hui 等 (2024) · 在线劳动力市场</a></p>
+    </section>
+
+    <section class="slide" id="google-effect" tabindex="-1">
+      <p class="eyebrow">研究案例 · SPARROW、LIU 与 WEGNER · SCIENCE 2011</p>
+      <h2>Google 效应：记住什么，还是记住在哪？</h2>
+      <p><strong>交互记忆（transactive memory）。</strong> 团队成员会记住「谁知道什么」。作者把这个思路延伸到电脑，问人们预期还能查到资料时，记忆会怎样分配。</p>
+      <div class="grid">
+        <article class="card"><h3>实验 1 · 遇到难题会想到搜索吗？</h3><p>先答常识题，再报词的颜色。难题后，说出搜索引擎品牌词的颜色更慢。作者将其解释为搜索念头被激活。</p></article>
+        <article class="card"><h3>实验 2 · 内容会保存还是删除？</h3><p>参与者输入冷知识，随后自由回忆。认为系统会删除内容的人，比认为会保存的人回忆得更多。</p></article>
+        <article class="card"><h3>实验 3 · 能认出改过的内容吗？</h3><p>比较删除、保存、存入指定文件夹三种提示。删除条件下，参与者辨认原句更准确。</p></article>
+        <article class="card"><h3>实验 4 · 分开测内容和位置</h3><p>只记得位置比只记得内容更常见。回忆位置时有关键词提示，回忆内容时则没有提示。</p></article>
+      </div>
+      <div class="prompt"><strong>复现与应用</strong> 两项复现均未支持实验 1 的颜色命名效应。实验 2 至 4 关注可访问性与回忆。以团队知识库为例，紧急操作步骤需要熟记，较少使用的手册则可通过检索找到。</div>
+      <p class="sources"><a href="https://doi.org/10.1126/science.1207745">Science 333, 776–778 · 原文</a><a href="https://doi.org/10.1007/978-1-4612-4634-3_9">Wegner (1987) · 交互记忆</a><a href="https://doi.org/10.1038/s41562-018-0399-z">Camerer 等 (2018) · 复现</a><a href="https://doi.org/10.7717/peerj.10325">Hesselmann (2020) · 复现</a></p>
+    </section>
+
+    <section class="slide" id="tam" tabindex="-1">
+      <p class="eyebrow">研究案例 · 技术接受与使用</p>
+      <h2>TAM 到 UTAUT2 的两条脉络</h2>
+      <p>一条线深化 TAM 对有用性和易用性的解释。另一条线把 TAM 纳入更广的整合模型，再延伸到消费者场景。</p>
+      <ul class="rows">
+        <li><strong>TAM · 1989</strong><span><strong>感知有用性、感知易用性。</strong> 新系统能让我把工作做得更好吗？上手需要多少努力？易用性也可能改变对有用性的判断。</span></li>
+        <li><strong>TAM2 · 2000 / TAM3 · 2008</strong><span>继续解释两种感知从何而来。TAM2 关注主管期望、任务相关性和结果可见性等因素。TAM3 进一步纳入解释易用性的因素与干预思路。</span></li>
+        <li><strong>UTAUT · 2003</strong><span>整合 TAM 等八个模型。组织场景的主要构念是绩效期望、努力期望、社会影响与促进条件。原模型中前三项预测使用意愿，促进条件和意愿预测使用。</span></li>
+        <li><strong>UTAUT2 · 2012</strong><span>把 UTAUT 延伸到消费者场景，加入享乐动机、价格价值与习惯。促进条件也预测意愿，习惯同时预测意愿和使用。年龄、性别、经验调节部分关系。</span></li>
+      </ul>
+      <p class="sources"><a href="https://doi.org/10.2307/249008">Davis · TAM</a><a href="https://doi.org/10.1287/mnsc.46.2.186.11926">Venkatesh 与 Davis · TAM2</a><a href="https://doi.org/10.1111/j.1540-5915.2008.00192.x">Venkatesh 与 Bala · TAM3</a><a href="https://doi.org/10.2307/30036540">Venkatesh 等 · UTAUT</a><a href="https://doi.org/10.2307/41410412">Venkatesh、Thong 与 Xu · UTAUT2</a></p>
+    </section>
+
+    <section class="slide" id="utaut2" tabindex="-1">
+      <p class="eyebrow">UTAUT2 · 课堂案例</p>
+      <h2>你会持续用这个出行 App 吗？</h2>
+      <p>设想你在香港使用一款出行 App，有实时到站提醒、路线推荐和付费升级。</p>
+      <div class="grid">
+        <article class="card"><h3>核心四项</h3><ul>
+          <li><strong>绩效期望</strong> · 实时提醒帮我少等十分钟。</li>
+          <li><strong>努力期望</strong> · 两步就能设定常用路线。</li>
+          <li><strong>社会影响</strong> · 家人建议我用它查看末班车。</li>
+          <li><strong>促进条件</strong> · 手机兼容、设置好定位，遇到问题有人教。</li>
+        </ul></article>
+        <article class="card"><h3>消费者场景新增三项</h3><ul>
+          <li><strong>享乐动机</strong> · 探索新路线和站点很有趣。</li>
+          <li><strong>价格价值</strong> · 每月 28 元换来更实用的通勤提醒，值吗？</li>
+          <li><strong>习惯</strong> · 出门时，我已经下意识打开它。</li>
+        </ul></article>
+      </div>
+      <details><summary>应用示例 · 从下载到持续使用</summary><p>下载量反映初次尝试。四周后的使用记录可以显示持续使用情况，再结合提醒的实用性、设置难度、价格价值和使用习惯分析流失原因。</p></details>
+    </section>
+
+    <section class="slide" id="evidence" tabindex="-1">
+      <p class="eyebrow">UTAUT2 · MIS QUARTERLY 2012</p>
+      <h2>用香港移动互联网数据检验模型</h2>
+      <p>Venkatesh、Thong 与 Xu 对 <strong>1,512 名</strong>香港移动互联网消费者进行两阶段问卷研究。使用指标来自后续问卷对多类移动互联网应用使用频率的自报。</p>
+      <div class="metrics">
+        <div class="metric"><strong>56% → 74%</strong><span>使用意愿的解释方差</span></div>
+        <div class="metric"><strong>40% → 52%</strong><span>使用行为的解释方差</span></div>
+      </div>
+      <div class="prompt">这里的百分比是同一研究中两套模型的 <strong>R²</strong>。它衡量模型在该样本中解释结果差异的程度。两阶段问卷有助于区分意愿与后来使用，因果判断仍需要相应的研究设计。</div>
+      <p class="sources"><a href="https://doi.org/10.2307/41410412">Consumer Acceptance and Use of Information Technology · MIS Quarterly 36(1), 157–178</a></p>
+      <a class="module-link" href="course.html">返回课程首页</a>
+    </section>
+  </main>
+  <nav class="deck-controls" aria-label="幻灯片导航" hidden>
+    <button class="button" id="previous" type="button">上一页</button>
+    <label><select id="slide-picker" aria-label="跳转到幻灯片"></select></label>
+    <span class="slide-progress" id="slide-progress" aria-live="polite"></span>
+    <button class="button" id="next" type="button">下一页</button>
+  </nav>
+</body>
+</html>
