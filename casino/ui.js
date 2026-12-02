@@ -5,6 +5,7 @@
   const pause = () => new Promise(r=>setTimeout(r,450));
   function cards(parent, hand, hidden=-1) {
     parent.replaceChildren();
+    parent.style.setProperty('--cards', Math.max(1, hand.length));
     hand.forEach((c,i)=>{
       const el=document.createElement('div'); el.className='card'+(['♥','♦'].includes(c.suit)?' red':'')+(i===hidden?' back':'');
       el.setAttribute('role','img');el.setAttribute('aria-label',i===hidden?t('Face-down card'):c.rank+' '+c.suit);
