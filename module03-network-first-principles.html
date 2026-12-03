@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FB5807P · Module 03 · 网络技术与网络空间的第一性原理">
+  <title>网络技术与网络空间的第一性原理 | FB5807P</title>
+  <link rel="stylesheet" href="course-assets/course.css">
+  <link rel="stylesheet" href="course-assets/network.css">
+  <script src="course-assets/slides.js" defer></script>
+  <script src="course-assets/network-demos.js" defer></script>
+  <script src="course-assets/crypto-prices-snapshot.js" defer></script>
+  <script src="course-assets/crypto-market.js" defer></script>
+</head>
+<body class="deck network-deck">
+  <header class="deck-bar">
+    <a class="deck-brand" href="course.html">FB5807P · 课程首页</a>
+    <div class="deck-actions">
+      <a class="button" href="module02-information-systems-research.html">模块 02</a>
+      <button class="button" id="fullscreen" type="button" hidden>全屏</button>
+    </div>
+  </header>
+  <main class="stage">
+    <section class="slide cover" id="start" tabindex="-1">
+      <div>
+        <p class="eyebrow">MODULE 03</p>
+        <h1>网络技术与网络空间的第一性原理</h1>
+        <p class="lead">互联网让信息可以跨网络传输、复制和协作。区块链让参与者按同一套规则验证记录，并判断链上资产由谁控制。</p>
+      </div>
+      <nav class="module-outline" aria-label="模块目录">
+        <a href="#history">互联网、数字复制与开放协作</a>
+        <a href="#origin">从哈希与签名到 Bitcoin</a>
+        <a href="#ethereum">Ethereum、存证与市场</a>
+        <a href="#nft-kitties">NFT、司法存证与商品验真</a>
+      </nav>
+    </section>
+
+    <section class="slide" id="history" tabindex="-1">
+      <p class="eyebrow">互联网 · 发展历史</p>
+      <h2>从分组交换到开放的全球网络</h2>
+      <ul class="rows">
+        <li><strong>1969 · ARPANET</strong><span>首批四台主机联网。分组交换让多台计算机共享通信线路。</span></li>
+        <li><strong>1970 年代 · 互联网互联</strong><span>Cerf 和 Kahn 等人研究如何让不同类型的网络互联，逐步形成 TCP/IP。</span></li>
+        <li><strong>1983 · TCP/IP</strong><span>ARPANET 从 NCP 切换到 TCP/IP。不同网络可以保留各自的内部技术，通过共同协议转发数据。</span></li>
+        <li><strong>1989–1993 · 万维网</strong><span>Tim Berners-Lee 在 CERN 提出 Web，随后实现浏览器与服务器。1993 年 CERN 将 Web 软件开放到公有领域。Web 是运行在互联网之上的应用。</span></li>
+        <li><strong>1990 年代中期以后</strong><span>商业接入、浏览器、电商，继而是宽带、移动和云服务，持续降低了接入、分发和跨地域协作的成本。</span></li>
+      </ul>
+      <p class="sources"><a href="https://www.internetsociety.org/internet/history-internet/brief-history-internet/">Internet Society · A Brief History of the Internet</a><a href="https://home.cern/science/computing/the-birth-of-the-web/licensing-web/">CERN · Licensing the Web</a></p>
+    </section>
+
+    <section class="slide" id="film" tabindex="-1">
+      <p class="eyebrow">互联网 · 历史短片</p>
+      <h2>History of the Internet</h2>
+      <div class="network-film">
+        <div class="film-screen" id="history-video">
+          <button class="button primary" type="button" data-video>播放短片</button>
+        </div>
+        <div>
+          <p>Melih Bilgil 的动画短片，从计算机分时与资源共享讲到分组交换、ARPANET 和互联网互联。</p>
+          <p class="sources">英语旁白。内嵌版本由导演上传。也可打开 YouTube 选择字幕。</p>
+          <a class="module-link" href="https://www.youtube.com/watch?v=9hIQjrMHTv4" target="_blank" rel="noopener">在 YouTube 打开</a>
+          <a class="module-link" href="https://vimeo.com/2696386" target="_blank" rel="noopener">在 Vimeo 打开</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="tcp" tabindex="-1">
+      <p class="eyebrow">互联网 · 数据传输演示</p>
+      <h2>一个文件怎样穿过互联网？</h2>
+      <div class="network-demo" data-tcp>
+        <div class="tcp-network">
+          <div class="tcp-endpoint"><strong>发送端</strong><span>TCP 分段</span></div>
+          <div class="tcp-routes" data-routes aria-label="路由拓扑"></div>
+          <div class="tcp-endpoint"><strong>接收端</strong><span>TCP 重组</span></div>
+        </div>
+        <div class="tcp-buffer" aria-label="接收端缓冲区"><span>接收缓冲</span><span data-slot>①</span><span data-slot>②</span><span data-slot>③</span></div>
+        <div class="tcp-inspector">
+          <strong data-router>发送端</strong>
+          <span data-router-detail>文件由 TCP 拆成三段。</span>
+          <span class="meta" data-tcp-state></span>
+        </div>
+        <p class="demo-caption" data-caption aria-live="polite">逐跳查看每台路由器采用的下一跳。链路故障后，备用路径在本演示中接替。</p>
+        <div class="demo-controls" data-controls></div>
+      </div>
+      <p class="sources">路径切换是教学简化。IP 路由器逐跳转发，TCP 端点确认、重传与重组。<a href="https://datatracker.ietf.org/doc/rfc9293/">IETF RFC 9293 · TCP</a><a href="https://datatracker.ietf.org/doc/html/rfc1812#section-5.2">IETF RFC 1812 · IPv4 转发</a></p>
+    </section>
+
+    <section class="slide" id="principles" tabindex="-1">
+      <p class="eyebrow">互联网 · 第一性原理</p>
+      <h2>去中心、开放与复制</h2>
+      <div class="grid three">
+        <article class="card"><h3>去中心 · 分布式转发</h3><p>网络由许多独立网络互联。存在可达替代路径时，局部故障难以阻断所有传输。接入商、骨干链路和平台入口仍可能形成瓶颈，影响一地或一项服务。</p></article>
+        <article class="card"><h3>开放 · 互操作</h3><p>公开标准降低异构节点接入和开发应用的成本。新增用户给其他参与者带来更多可沟通、交易和协作的对象，价值增长有机会吸引更多加入。</p></article>
+        <article class="card"><h3>复制 · 低边际成本</h3><p>接收端得到原始字节的副本，发送端仍持有文件。快速扩散与低复制成本迫使企业重新界定谁能访问、传播、修改及获得收益。</p></article>
+      </div>
+      <div class="prompt">正向网络效应来自有价值的连接。n 个节点最多有 n(n–1)/2 对连接，实际价值还受互操作、可用性、使用需求和拥堵影响。</div>
+      <p class="sources"><a href="https://www.rfc-editor.org/rfc/rfc1958">IETF RFC 1958 · 互联网架构原则</a><a href="https://doi.org/10.1086/261409">Katz 与 Shapiro (1986) · 网络外部性与技术采用</a></p>
+    </section>
+
+    <section class="slide" id="ownership" tabindex="-1">
+      <p class="eyebrow">互联网 · 数字复制</p>
+      <h2>复制成本降低之后，谁拥有哪一种权利？</h2>
+      <div class="grid">
+        <article class="card"><h3>复制与分发</h3><p>一首歌的创作和录制仍有固定成本。多复制一份数字文件的边际成本很低，传输、储存和授权仍有成本。</p></article>
+        <article class="card"><h3>内容与使用权</h3><p>持有文件、获得限期收听权、拥有著作权，是三种不同关系。数字渠道让订阅、广告支持访问及单曲下载等安排成为可能。</p></article>
+      </div>
+      <p class="sources"><a href="https://doi.org/10.1257/jel.20171452">Goldfarb 与 Tucker (2019) · Digital Economics</a><a href="https://www.wipo.int/en/web/copyright">WIPO · Copyright</a></p>
+    </section>
+
+    <section class="slide" id="bittorrent" tabindex="-1">
+      <p class="eyebrow">案例 · 点对点分发</p>
+      <h2>BitTorrent 把下载者也变成上传者</h2>
+      <div class="visual-split">
+        <figure class="course-figure"><img src="course-assets/network-media/bittorrent-swarm.png" width="960" height="415" alt="种子节点把三个不同分片分给三名同伴，同伴再彼此交换分片。"><figcaption>课件示意图 · <a href="https://www.bittorrent.org/beps/bep_0003.html">机制依据：BitTorrent BEP 3</a></figcaption></figure>
+        <ul class="rows">
+          <li><strong>定位</strong><span>客户端用 info hash 标识同一资源群（swarm）。tracker 或 DHT 帮助发现同伴，文件内容由同伴传输。</span></li>
+          <li><strong>交换</strong><span>持有完整文件的是 seeder。其他用户收到并校验分片后，也可把该分片上传给同伴，热门文件可以动员更多上行带宽。</span></li>
+          <li><strong>约束</strong><span>BitTorrent v1 元数据提供每片 SHA-1 摘要。校验能发现分片不匹配，资源是否有授权仍由法律和许可决定。分片缺失时也无法完成重组。</span></li>
+        </ul>
+      </div>
+      <p class="sources"><a href="https://www.bittorrent.org/beps/bep_0003.html">Bram Cohen · BEP 3 协议规格</a><a href="https://www.bittorrent.org/beps/bep_0005.html">BEP 5 · DHT 同伴发现</a></p>
+    </section>
+
+    <section class="slide" id="music" tabindex="-1">
+      <p class="eyebrow">案例 · 音乐版权与商业模式</p>
+      <h2>从交换 MP3 到出售收听服务</h2>
+      <ul class="rows">
+        <li><strong>Napster · 搜索与分享</strong><span>中央索引撮合用户，MP3 在用户之间传输。2001 年，美国第九巡回上诉法院在 A&amp;M v. Napster 案中认为相关分享用途不能以合理使用抗辩，并要求调整禁令范围。</span></li>
+        <li><strong>BitTorrent · 分散分发</strong><span>同一文件来自多个同伴，部分实现以 DHT 分散发现入口。关停一个索引与消除已分散的文件副本是不同问题。</span></li>
+        <li><strong>Pandora · 个性化电台</strong><span>早期服务根据 Music Genome Project 的音乐特征和用户反馈编排电台，通过广告与付费服务获利，并依据不同权利和适用许可结算版税。</span></li>
+        <li><strong>按需流媒体 · 目录与体验</strong><span>用户付费获得持续访问、搜索、推荐与跨设备播放。平台需要合同、计费、音源供给和稳定交付。</span></li>
+      </ul>
+      <p class="sources"><a href="https://www.copyright.gov/fair-use/summaries/a%26mrecords-napster-9thcir2001.pdf">美国版权局 · A&amp;M v. Napster 案摘要</a><a href="https://www.sec.gov/Archives/edgar/data/1230276/000119312511032963/ds1.htm">Pandora · 2011 Form S-1</a><a href="https://www.penguinrandomhouse.com/books/291671/what-technology-wants-by-kevin-kelly/">延伸阅读 · Kevin Kelly, What Technology Wants</a><a href="https://en.wikipedia.org/wiki/What_Technology_Wants">书目概览</a></p>
+    </section>
+
+    <section class="slide" id="cdn" tabindex="-1">
+      <p class="eyebrow">案例 · 流媒体的交付架构</p>
+      <h2>CDN 让内容副本靠近观众</h2>
+      <div class="visual-split">
+        <figure class="course-figure"><img src="course-assets/network-media/cdn-delivery.png" width="960" height="415" alt="源站编码、预分发、边缘缓存和客户端分段播放的流程。"><figcaption>课件示意图 · <a href="https://openconnect.netflix.com/">架构参考：Netflix Open Connect</a></figcaption></figure>
+        <div class="visual-notes">
+          <article class="card"><h3>控制面</h3><p>服务商管理目录、账号、授权和播放调度。适用时由许可证服务器处理 DRM 播放权限。</p></article>
+          <article class="card"><h3>交付面</h3><p>以 Netflix Open Connect 为例，服务商把热门内容部署在互联网交换点和合作 ISP 的设备上，减少跨网流量及长路径拥塞。</p></article>
+        </div>
+      </div>
+      <div class="prompt">低成本复制支持规模化缓存，分布式交付支持体验稳定。技术特性决定可行的交付方式，版权许可和付费意愿共同决定商业模式。</div>
+      <p class="sources"><a href="https://openconnect.netflix.com/">Netflix · Open Connect</a><a href="https://www.rfc-editor.org/rfc/rfc8216">RFC 8216 · HTTP Live Streaming</a></p>
+    </section>
+
+    <section class="slide" id="wikipedia" tabindex="-1">
+      <p class="eyebrow">案例 · 开放知识生产</p>
+      <h2>Wikipedia 把贡献拆成可审查的小改动</h2>
+      <div class="flow"><span>读者发现问题</span><span>编辑并补充来源</span><span>版本记录留痕</span><span>社群审核、修订或回退</span></div>
+      <div class="grid">
+        <article class="card"><h3>参与机制</h3><p>2001 年上线。参与者可以从一个错字或一句话开始，版本差异和讨论页让分散的工作可以逐步合并。</p></article>
+        <article class="card"><h3>治理机制</h3><p>可靠来源与可查证性是条目治理的一部分。争议可以留在讨论页处理，保护措施和回退可以应对破坏性编辑。</p></article>
+      </div>
+      <p class="sources"><a href="https://wikimediafoundation.org/wikipedia20/">Wikimedia Foundation · Wikipedia 20</a><a href="https://en.wikipedia.org/wiki/Wikipedia:Verifiability">Wikipedia · 可查证性方针</a><a href="https://en.wikipedia.org/wiki/Help:Page_history">Wikipedia · 页面历史</a></p>
+    </section>
+
+    <section class="slide" id="github" tabindex="-1">
+      <p class="eyebrow">案例 · 开放软件协作</p>
+      <h2>GitHub 让分散贡献进入共同代码库</h2>
+      <div class="flow"><span>fork / branch</span><span>commit</span><span>pull request</span><span>review / 自动检查</span><span>merge</span></div>
+      <div class="grid">
+        <article class="card"><h3>复制降低参与门槛</h3><p>Git 让贡献者持有独立的版本副本。以公开项目修复文档为例，外部贡献者可在 fork 上提交修改，再开 pull request。</p></article>
+        <article class="card"><h3>合并仍需要治理</h3><p>差异、评审讨论和检查结果提供决策依据。维护者掌握合并权限，项目许可决定复用范围。Git 的分布式版本控制可以和 GitHub 的中心化托管共存。</p></article>
+      </div>
+      <p class="sources"><a href="https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control">Pro Git · 版本控制</a><a href="https://docs.github.com/en/pull-requests">GitHub Docs · Pull requests</a></p>
+    </section>
+
+    <section class="slide" id="cocreation" tabindex="-1">
+      <p class="eyebrow">开放协作 · 价值共创</p>
+      <h2>参与者共同创造可持续使用的资源</h2>
+      <ul class="rows">
+        <li><strong>知识与技能</strong><span>Wikipedia 的资料、编辑和核验来自不同参与者。GitHub 的代码、测试与评审也来自不同角色。工具使这些贡献可见、可追溯和可整合。</span></li>
+        <li><strong>服务主导逻辑</strong><span>Vargo 与 Lusch 把分析重心放在服务、知识、技能与关系上。价值由参与者在使用和互动中共同形成。</span></li>
+        <li><strong>共创体验</strong><span>Prahalad 与 Ramaswamy 强调企业和使用者的互动，并用对话、可及性、风险评估与透明度解释共创条件。</span></li>
+      </ul>
+      <p class="sources"><a href="https://doi.org/10.1509/jmkg.68.1.1.24036">Vargo 与 Lusch (2004) · Journal of Marketing</a><a href="https://doi.org/10.1002/dir.20015">Prahalad 与 Ramaswamy (2004) · Journal of Interactive Marketing</a></p>
+    </section>
+
+    <section class="slide" id="bitcoin-purpose" tabindex="-1">
+      <p class="eyebrow">从开放协作到开放支付</p>
+      <h2>点对点支付的设计目标</h2>
+      <blockquote class="section-quote" lang="en">“online payments to be sent directly from one party to another without going through a financial institution.”</blockquote>
+      <p class="lead">让双方无须经过金融机构就能直接进行在线支付。开放网络已经能复制和传送支付请求，下一步是让各节点能够共同判断哪笔支付有效。</p>
+      <p class="sources"><a href="https://bitcoin.org/bitcoin.pdf#page=1">Satoshi Nakamoto (2008) · Bitcoin 白皮书摘要</a></p>
+    </section>
+
+    <section class="slide" id="origin" tabindex="-1">
+      <p class="eyebrow">区块链 · 技术起源</p>
+      <h2>从为文件作证，到为交易排序</h2>
+      <ul class="rows">
+        <li><strong>1991 · 数字时间戳</strong><span>Haber 与 Stornetta 研究如何为文档的存在时间和内容做证明。提交摘要可保护原件，关联前后记录使事后修改更容易被发现。</span></li>
+        <li><strong>2008 · Bitcoin 白皮书</strong><span>Satoshi Nakamoto 把数字签名、点对点传播、哈希链接、工作量证明与经济激励组合，用来处理没有中央记账方的双重支付。</span></li>
+        <li><strong>2009 · Bitcoin 网络运行</strong><span>节点独立验证共同规则，账本在许多节点上保有副本。后来 Ethereum 将共享状态扩展为可执行合约的环境。</span></li>
+      </ul>
+      <p class="sources"><a href="https://doi.org/10.1007/BF00196791">Haber 与 Stornetta (1991) · How to Time-Stamp a Digital Document</a><a href="https://bitcoin.org/bitcoin.pdf">Nakamoto (2008) · Bitcoin 白皮书</a><a href="https://satoshi.nakamotoinstitute.org/emails/cryptography/2/">白皮书发布邮件</a></p>
+    </section>
+
+    <section class="slide" id="bitcoin-whitepaper" tabindex="-1">
+      <p class="eyebrow">区块链 · 原文导读</p>
+      <h2>Bitcoin 白皮书</h2>
+      <div class="visual-split">
+        <figure class="course-figure whitepaper-figure"><a href="course-assets/network-media/bitcoin-whitepaper.png" target="_blank" rel="noopener"><img src="course-assets/network-media/bitcoin-whitepaper.png" width="1073" height="826" alt="Bitcoin 白皮书标题和摘要的课堂摘图，标出了点对点支付、双花和交易哈希。"></a><figcaption>白皮书摘要摘图 · <a href="https://bitcoin.org/bitcoin.pdf#page=1">原文第 1 页</a></figcaption></figure>
+        <ul class="rows">
+          <li><strong>问题</strong><span>付款授权可以验签，但同一笔钱仍可能被签给两个人。</span></li>
+          <li><strong>方案</strong><span>对等节点传播交易，用哈希、时间顺序和工作量证明形成可核验的记录。</span></li>
+          <li><strong>阅读顺序</strong><span>第 2 节交易，第 3 至 4 节时间戳与工作量证明，第 5 至 6 节网络与激励。</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide" id="sha" tabindex="-1">
+      <p class="eyebrow">密码学 · 哈希演示</p>
+      <h2>输入文字，查看 SHA-256 摘要</h2>
+      <div class="network-demo sha-input-demo">
+        <label for="sha-text">输入任意文字</label>
+        <textarea id="sha-text" rows="3" spellcheck="false">你好，世界！</textarea>
+        <label for="sha-result">SHA-256 · 64 个十六进制字符</label>
+        <input id="sha-result" type="text" readonly spellcheck="false">
+        <p class="meta" id="sha-status" aria-live="polite">按 UTF-8 计算。空格和换行也包含在内。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="encryption" tabindex="-1">
+      <p class="eyebrow">密码学 · 公钥加密演示</p>
+      <h2>公钥加密如何保护消息的机密性？</h2>
+      <div class="network-demo" data-crypto="encryption">
+        <div class="demo-path" data-path></div>
+        <div class="hash-results">
+          <div><span class="meta">RSA-OAEP 密文 · 十六进制节选</span><code data-value="cipher">尚未加密</code></div>
+          <div><span class="meta">收件人解密结果</span><code data-value="plain">尚未解密</code></div>
+        </div>
+        <p class="demo-caption" data-caption aria-live="polite">接收方持有私钥，发送方持有经过核实的接收方公钥。</p>
+        <div class="demo-controls" data-controls></div>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>RSA 密钥与填充</h3><p>密钥生成构造模数 n 和一对指数 e、d。公钥含 n、e，接收方保管私钥。OAEP 在公钥运算前用随机种子和掩码编码消息，每次密文可不同。</p></article>
+        <article class="card"><h3>实际系统的混合加密</h3><p>公钥机制用于建立或包裹会话密钥，文件由 AES-GCM 等对称算法加密。公钥须通过证书等方式绑定到预期接收方。机密性与发送方身份是不同问题。</p></article>
+      </div>
+      <details><summary>技术细节 · 密钥生成与 OAEP 编码</summary><p>RSA 取素数 p、q，设 n = pq。选择与 λ(n) 互素的 e，再取模逆 d，使 ed ≡ 1 mod λ(n)。OAEP 将标签摘要、填充和消息组成数据块，用 MGF 从随机种子生成数据块掩码，再以已掩码的数据块生成种子掩码。公钥对编码整数做模幂运算，私钥反向运算后去掩码并校验格式。使用 2048 位 RSA 与 SHA-256 时，单次 OAEP 的明文最多 190 字节。</p></details>
+      <p class="sources"><a href="https://datatracker.ietf.org/doc/html/rfc8017#section-7.1">RFC 8017 · RSAES-OAEP</a></p>
+    </section>
+
+    <section class="slide" id="signature" tabindex="-1">
+      <p class="eyebrow">密码学 · 数字签名演示</p>
+      <h2>私钥签名，公钥验证</h2>
+      <div class="network-demo" data-crypto="signature">
+        <div class="demo-path" data-path></div>
+        <div class="hash-results">
+          <div><span class="meta">RSA-PSS 签名 · 十六进制节选</span><code data-value="signature">尚未签名</code></div>
+          <div><span class="meta">验签结果</span><code data-value="verdict">尚未验证</code></div>
+        </div>
+        <p class="demo-caption" data-caption aria-live="polite">发送方将消息和签名一同发出。接收方可以直接阅读消息。</p>
+        <div class="demo-controls" data-controls></div>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>签名与验证</h3><p>RSA-PSS 将消息摘要与随机盐编码后用私钥生成签名。公钥验证者重新计算收到的消息摘要，按同一方案检查签名；改动金额后原签名失效。</p></article>
+        <article class="card"><h3>身份与授权</h3><p>验签将字节内容与相应密钥关联。现实身份需要证书或独立认证，链上授权还要检查花费条件。Bitcoin 用 ECDSA 或 Taproot Schnorr，课堂演示用浏览器的 RSA-PSS。</p></article>
+      </div>
+      <details><summary>技术细节 · PSS 如何编码与验签</summary><p>PSS 先算消息摘要 mHash，再对八个零字节、mHash 和随机盐的拼接求摘要 H。编码数据块含填充、分隔符和盐，经由 H 生成的掩码处理后，与 H 和尾字节 0xBC 一起编码。私钥对编码结果生成签名；验证者用公钥恢复编码结构，提取盐，并用收到的消息重算摘要作比较。</p></details>
+      <p class="sources"><a href="https://csrc.nist.gov/pubs/fips/186-5/final">NIST FIPS 186-5</a><a href="https://datatracker.ietf.org/doc/html/rfc8017#section-8.1">RFC 8017 · RSA-PSS</a><a href="https://bips.dev/340/">Bitcoin · BIP 340 Schnorr</a></p>
+    </section>
+
+    <section class="slide" id="bitcoin-model" tabindex="-1">
+      <p class="eyebrow">Bitcoin · 支付网络</p>
+      <h2>没有中央记账方，节点怎样处理同一笔钱？</h2>
+      <div class="grid three">
+        <article class="card"><h3>授权</h3><p>钱包构造交易并用密钥签名。地址通常编码某类锁定条件或承诺。地址、原始公钥和现实身份是不同概念。</p></article>
+        <article class="card"><h3>有效性</h3><p>全节点检查输入引用的未花费输出是否存在，见证或脚本是否满足锁定条件，以及金额与规则是否相符。</p></article>
+        <article class="card"><h3>共同排序</h3><p>如果有人签发两笔互相冲突的交易，两份签名都可能有效。要确定哪个输出已被花掉，节点还要对交易顺序形成共同视图。</p></article>
+      </div>
+      <p class="sources"><a href="https://bitcoin.org/bitcoin.pdf">Bitcoin 白皮书 · §§2–5</a><a href="https://developer.bitcoin.org/devguide/transactions.html">Bitcoin Developer Guide · Transactions</a></p>
+    </section>
+
+    <section class="slide" id="bitcoin-utxo" tabindex="-1">
+      <p class="eyebrow">Bitcoin · 交易与双花演示</p>
+      <h2>花掉一个旧输出，产生新的未花费输出</h2>
+      <div class="network-demo" data-utxo>
+        <div class="demo-path" data-path></div>
+        <div class="ledger-view">
+          <div><span class="meta">当前可花费输出</span><ul data-ledger></ul></div>
+          <div><span class="meta">最近事件</span><p data-event>等待交易</p></div>
+        </div>
+        <p class="demo-caption" data-caption aria-live="polite">Alex 持有一个 1 BTC 的未花费输出，记作 T0:0。</p>
+        <div class="demo-controls" data-controls></div>
+      </div>
+      <p>示例中交易消耗整个输入，给 Ben 0.40 BTC，给 Alex 找零 0.59 BTC，输入与输出差额 0.01 BTC 为手续费。另一笔交易若再引用同一输出，无法与第一笔同时进入有效账本。</p>
+      <p class="sources"><a href="https://developer.bitcoin.org/devguide/transactions.html">Bitcoin Developer Guide · UTXO 与交易费</a></p>
+    </section>
+
+    <section class="slide" id="bitcoin-chain" tabindex="-1">
+      <p class="eyebrow">Bitcoin · 区块与可核验证据</p>
+      <h2>Merkle 根承诺区块内容，哈希指针链接区块</h2>
+      <div class="network-demo" data-chain>
+        <div class="chain-view">
+          <div class="card"><h3>区块 A</h3><span class="meta">内容</span><strong data-chain-content>Ben 收到 0.40 BTC</strong><span class="meta">重算摘要</span><code data-chain-a>等待计算</code></div>
+          <div class="card"><h3>区块 B</h3><span class="meta">保存的 A 摘要</span><code data-chain-b>等待计算</code><span class="meta">链接检查</span><strong data-chain-status>等待计算</strong></div>
+        </div>
+        <p class="demo-caption" data-caption aria-live="polite">后一区块记录前一区块头的哈希。改旧记录会改变它的摘要。</p>
+        <div class="demo-controls" data-controls></div>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>区块内</h3><p>将交易 ID 两两哈希直至 Merkle 根。拥有交易和兄弟摘要，可重算根并证明交易包含在某区块。</p></article>
+        <article class="card"><h3>区块间</h3><p>区块头保存前块哈希与 Merkle 根等字段。哈希指针让改动可察觉，共识与重做工作量提高改写历史的成本。</p></article>
+      </div>
+      <p class="sources"><a href="https://developer.bitcoin.org/reference/block_chain.html">Bitcoin Developer Reference · 区块头与 Merkle Trees</a></p>
+    </section>
+
+    <section class="slide" id="bitcoin-pow" tabindex="-1">
+      <p class="eyebrow">Bitcoin · 工作量证明演示</p>
+      <h2>提议新区块需要付出可验证的工作</h2>
+      <div class="network-demo" data-pow>
+        <div class="hash-results">
+          <div><span class="meta">教学 nonce</span><code data-nonce>—</code></div>
+          <div><span class="meta">双 SHA-256 · 十六进制</span><code data-work-hash>—</code></div>
+        </div>
+        <p class="demo-caption" data-caption aria-live="polite">教学目标：哈希以两个十六进制 0 开头，约每 256 次尝试命中一次。</p>
+        <div class="demo-controls"><button class="button primary" type="button" data-mine>开始试算</button><button class="button" type="button" data-reset-mining>重置</button></div>
+      </div>
+      <ul class="rows">
+        <li><strong>构造</strong><span>矿工选取交易并构造 coinbase，矿工收益可包含区块补贴与交易费。区块头包含版本、前块哈希、Merkle 根、时间、目标编码和 nonce。</span></li>
+        <li><strong>试算与验证</strong><span>矿工反复改变 nonce（也可改变 coinbase 的额外 nonce 等），直到双 SHA-256 数值不超过目标。其他节点重算哈希并检查目标及整个区块的有效性。</span></li>
+      </ul>
+      <p class="sources">演示使用教学字符串和简化目标，与真实 Bitcoin 区块头序列化及难度不同。<a href="https://developer.bitcoin.org/devguide/mining.html">Bitcoin Developer Guide · Mining</a></p>
+    </section>
+
+    <section class="slide" id="bitcoin-consensus" tabindex="-1">
+      <p class="eyebrow">Bitcoin · 共识与分叉演示</p>
+      <h2>节点选择累计工作量最大的有效链</h2>
+      <div class="network-demo" data-fork>
+        <div class="fork-branches">
+          <div data-branch="a"><strong>分支 A</strong><span>共同祖先</span><span data-next-block>A1</span><span data-next-block>A2</span></div>
+          <div data-branch="b"><strong>分支 B</strong><span>共同祖先</span><span data-next-block>B1</span></div>
+        </div>
+        <p class="demo-caption" data-caption aria-live="polite">多个节点从同一个已知区块继续验证。</p>
+        <div class="demo-controls" data-controls></div>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>短暂分叉</h3><p>两块接近同时传播，不同节点可能先看到不同块。下一块使一条有效分支的累计工作量领先，节点可重组到领先分支。本演示假设每块难度相同。</p></article>
+        <article class="card"><h3>确认与信任</h3><p>新增区块越多，重写通常越困难，确定性仍取决于算力与网络假设。全节点独立检查协议规则，矿工产出的无效块不会因工作量大而生效。</p></article>
+      </div>
+      <p class="sources"><a href="https://developer.bitcoin.org/devguide/block_chain.html">Bitcoin Developer Guide · 区块链与累计工作量</a></p>
+    </section>
+
+    <section class="slide" id="bitcoin-flow-gif" tabindex="-1">
+      <p class="eyebrow">Bitcoin · 交易全流程</p>
+      <h2>从钱包签署到新区块扩散</h2>
+      <figure class="course-figure bitcoin-animation">
+        <img id="bitcoin-flow-img" src="course-assets/network-media/bitcoin-transaction-poster.png" width="960" height="415" alt="钱包签署交易，点对点节点验证并传播，矿工选择交易组块和执行工作量证明，随后全节点验证新区块并更新有效链。">
+        <figcaption>
+          <button class="button" id="bitcoin-flow-toggle" type="button">播放 GIF</button>
+          <a href="course-assets/network-media/bitcoin-transaction-flow.gif" target="_blank" rel="noopener">打开 GIF 文件</a>
+          <a href="https://bitcoin.org/bitcoin.pdf#page=3">机制依据：Bitcoin 白皮书第 5–6 节</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="slide" id="ethereum" tabindex="-1">
+      <p class="eyebrow">Ethereum · 可编程状态</p>
+      <h2>从共享支付账本到可执行的智能合约</h2>
+      <div class="visual-split">
+        <figure class="course-figure"><img src="course-assets/network-media/ethereum-execution.png" width="960" height="415" alt="钱包签名后调用合约，EVM 执行并更新共享状态。转账前 Alice 余额为 5、Bob 为 0，转账后分别为 4 和 1。"><figcaption>课件示意图 · <a href="https://ethereum.org/en/developers/docs/evm/">架构参考：Ethereum EVM 文档</a></figcaption></figure>
+        <div class="visual-notes">
+          <article class="card"><h3>2015 · Ethereum 主网上线</h3><p>合约账户在链上保存代码和状态。交易触发程序，网络节点按确定规则核验结果。账户余额与合约存储构成共享状态。</p></article>
+          <article class="card"><h3>从条件到应用</h3><p>合约可以记录余额、结算交换，或将特定代币从一个地址转给另一个地址。ERC-20 和 ERC-721 让钱包、交易平台与其他应用可按共同接口协作。</p></article>
+        </div>
+      </div>
+      <div class="prompt">gas 度量执行资源，ETH 支付费用。合约若需要现实世界价格或物流数据，必须依赖预言机或可信输入。</div>
+      <p class="sources"><a href="https://ethereum.org/whitepaper/">Ethereum 白皮书</a><a href="https://ethereum.org/en/developers/docs/evm/">Ethereum.org · EVM</a><a href="https://eips.ethereum.org/EIPS/eip-721">EIP-721 · NFT 接口</a></p>
+    </section>
+
+    <section class="slide" id="ethereum-pos" tabindex="-1">
+      <p class="eyebrow">Ethereum · 权益证明</p>
+      <h2>The Merge 改变了 Ethereum 的共识机制</h2>
+      <div class="visual-split">
+        <figure class="course-figure"><img src="course-assets/network-media/ethereum-proof-of-stake.png" width="960" height="415" alt="从验证者质押、提议候选区块到其他验证者投票，检查点在获得足够权益支持后达到最终性。"><figcaption>课件示意图 · <a href="https://ethereum.org/developers/docs/consensus-mechanisms/pos/">机制依据：Ethereum 权益证明文档</a></figcaption></figure>
+        <ul class="rows">
+          <li><strong>2022 年 9 月</strong><span>执行层与信标链合并，Ethereum 从工作量证明转向权益证明，历史状态与应用继续存在。</span></li>
+          <li><strong>质押与投票</strong><span>验证者质押 ETH。每个时隙由选中的验证者提议区块，其他验证者证明其所见的链头与检查点。特定违规行为会触发罚没。</span></li>
+          <li><strong>链头与最终性</strong><span>分叉选择参考按权益加权的见证。具有足够权益支持的检查点可达到协议最终性。执行有效性与共识最终性由各自规则检验。</span></li>
+        </ul>
+      </div>
+      <p class="sources"><a href="https://ethereum.org/ethereum-forks/">Ethereum.org · 升级时间线</a><a href="https://ethereum.org/developers/docs/consensus-mechanisms/pos/">Ethereum.org · Proof of Stake</a></p>
+    </section>
+
+    <section class="slide" id="ethereum-ico-code" tabindex="-1">
+      <p class="eyebrow">Ethereum · Solidity 示例</p>
+      <h2>ERC-20 代币发行与 ICO 的核心代码</h2>
+      <div class="visual-split code-split">
+        <pre class="solidity-code"><code>pragma solidity ^0.8.20;
+import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+
+contract CourseICO is ERC20 {
+    address payable immutable treasury;
+    constructor(address payable recipient)
+        ERC20("Course Token", "COURSE")
+    {
+        require(recipient != address(0), "Treasury required");
+        treasury = recipient;
+        _mint(address(this), 1_000_000 * 10**18);
+    }
+    function buy() external payable {
+        require(msg.value > 0, "Payment required");
+        _transfer(address(this), msg.sender, msg.value * 1_000);
+        (bool sent,) = treasury.call{value: msg.value}("");
+        require(sent, "Payment failed");
+    }
+}</code></pre>
+        <div class="visual-notes">
+          <article class="card"><h3>发行</h3><p>部署时铸造 100 万枚代币，作为合约内的销售库存。ERC-20 库已处理余额、转账、授权和事件。</p></article>
+          <article class="card"><h3>销售</h3><p>调用 <code>buy()</code> 并支付 ETH，按 1 ETH 兑换 1,000 枚代币。库存不足或收款失败时，整笔交易回滚。</p></article>
+          <p class="meta">教学示例展示铸造、定价与交付。真实募资还需要治理、审计和发行安排。</p>
+        </div>
+      </div>
+      <p class="sources"><a href="https://eips.ethereum.org/EIPS/eip-20">EIP-20 · 代币接口</a><a href="https://docs.openzeppelin.com/contracts/5.x/api/token/erc20">OpenZeppelin Contracts 5.x · ERC20</a></p>
+    </section>
+
+    <section class="slide" id="evidence" tabindex="-1">
+      <p class="eyebrow">区块链 · 第一性原理</p>
+      <h2>基于系统设计的共识，让存证可独立复核</h2>
+      <div class="flow"><span>原件或事件</span><span>生成摘要和授权签名</span><span>节点检验、排序并记录</span><span>核对原件、包含证明和链状态</span></div>
+      <div class="grid three">
+        <article class="card"><h3>存在与完整性</h3><p>保留原件和证据路径，可以验证某摘要已经被链记录，以及出示的文件是否与承诺匹配。</p></article>
+        <article class="card"><h3>链上可证明的控制</h3><p>对原生链上资产，协议可记录地址对资产的控制和有效转移，解决同一链上权利被重复转移的问题。</p></article>
+        <article class="card"><h3>链外归属</h3><p>著作权、商品真伪和当事人身份仍依赖许可、采集流程、认证与法律。链上记录可以帮助举证，无法自动确权或禁止复制。</p></article>
+      </div>
+      <p class="sources"><a href="https://doi.org/10.1007/BF00196791">Haber 与 Stornetta · 时间戳</a><a href="https://csrc.nist.gov/pubs/ir/8202/final">NISTIR 8202 · Blockchain Technology Overview</a></p>
+    </section>
+
+    <section class="slide" id="ico" tabindex="-1">
+      <p class="eyebrow">加密市场 · 融资数据</p>
+      <h2>ICO 升温与融资集中</h2>
+      <p>首次代币发行（ICO）通过出售项目代币筹集资金。代币可承载服务使用权或其他功能，具体法律属性取决于发行安排。</p>
+      <div class="grid ico-grid">
+        <figure class="card ico-chart">
+          <figcaption>ICO 数量 · 研究样本期的市场统计</figcaption>
+          <div class="ico-row"><span>2016</span><meter min="0" max="4000" value="100" aria-label="2016 年，不到 100 起"></meter><strong>&lt;100</strong></div>
+          <div class="ico-row"><span>2017</span><meter min="0" max="4000" value="1500" aria-label="2017 年，超过 1,500 起"></meter><strong>&gt;1,500</strong></div>
+          <div class="ico-row"><span>2018</span><meter min="0" max="4000" value="4000" aria-label="2018 年，接近 4,000 起"></meter><strong>约 4,000</strong></div>
+          <p class="meta">条长按论文描述中的近似数量绘制。</p>
+        </figure>
+        <article class="card"><h3>超 334 亿美元</h3><p>该研究统计截至 2018 年底的累计融资。2018 年 6 月为样本月度高点，EOS 发行占该月主要份额。论文另引 ICOBench 的 2019 年统计为 1,023 起、34 亿美元，数据口径可能有差异。</p><p>Howell 等人的另一项研究分析了 453 起 ICO，样本总额 57 亿美元，适合用于研究发行特征与流动性。</p></article>
+      </div>
+      <p class="sources"><a href="https://doi.org/10.1287/mnsc.2022.4631">Management Science · De-Crypto-ing Signals in Initial Coin Offerings</a><a href="https://entfin.org/wp-content/uploads/2021/06/De-crypto-ing-Signals-in-Initial-Coin-Offerings-Evidence-of-Rational-Token-Retention.pdf#page=19">市场统计 · 论文工作稿第 19 页</a><a href="https://doi.org/10.1093/rfs/hhz131">Howell、Niessner 与 Yermack · Review of Financial Studies</a></p>
+    </section>
+
+    <section class="slide" id="events" tabindex="-1">
+      <p class="eyebrow">加密市场 · 事件时间线</p>
+      <h2>从代币发行热潮到交易与托管基础设施</h2>
+      <ul class="rows">
+        <li><strong>2017 · The DAO</strong><span>美国 SEC 发布调查报告，认定该安排下的 DAO Tokens 属于证券。<a href="https://www.sec.gov/newsroom/press-releases/2017-131">SEC 报告</a></span></li>
+        <li><strong>2018 · EOS 完成发行</strong><span>发行历时约一年。2019 年 SEC 就 Block.one 未注册发行达成和解，民事罚款 2,400 万美元。<a href="https://www.sec.gov/newsroom/press-releases/2019-202">SEC 和解公告</a></span></li>
+        <li><strong>2022 · Terra 与 FTX</strong><span>5 月 TerraUSD 脱钩并崩溃。11 月 FTX 等提交破产申请，突出链上资产与交易所托管负债的区别。<a href="https://www.sec.gov/newsroom/press-releases/2024-73">SEC · Terraform</a> · <a href="https://restructuring.ra.kroll.com/FTX/">FTX Chapter 11 案卷</a></span></li>
+        <li><strong>2024 · 美国现货 Bitcoin ETP</strong><span>1 月，SEC 批准相关交易所规则变更，为现货 Bitcoin ETP 上市提供通道。<a href="https://www.sec.gov/newsroom/speeches-statements/gensler-statement-spot-bitcoin-011023">SEC 声明</a></span></li>
+      </ul>
+      <p class="sources">事件可用于对照市场与制度变迁。单靠价格走势无法判断事件对价格的因果影响。</p>
+    </section>
+
+    <section class="slide" id="market" tabindex="-1">
+      <p class="eyebrow">加密市场 · 价格数据</p>
+      <h2>主要加密资产价格走势 · 2013 年至今</h2>
+      <div class="market-panel">
+        <div class="market-toolbar">
+          <fieldset class="market-toggles">
+            <legend>选择资产</legend>
+            <label><input type="checkbox" value="btc" checked><span data-series="btc">BTC</span></label>
+            <label><input type="checkbox" value="eth" checked><span data-series="eth">ETH</span></label>
+            <label><input type="checkbox" value="xrp" checked><span data-series="xrp">XRP</span></label>
+            <label><input type="checkbox" value="ltc" checked><span data-series="ltc">LTC</span></label>
+          </fieldset>
+          <button class="button" id="refresh-market" type="button">更新数据</button>
+        </div>
+        <div class="market-chart" id="market-chart" aria-label="2013 年以来 BTC、ETH、XRP 与 LTC 的美元价格线性图"></div>
+        <output class="market-inspection" id="market-detail">将鼠标指向图表，或用下方滑块查看日期。</output>
+        <label class="market-slider">查看日期 <input id="market-date" type="range" min="0" max="1" value="1" aria-label="查看历史价格的日期" disabled></label>
+        <p class="meta" id="market-status" aria-live="polite">正在读取价格数据。</p>
+        <noscript><p>启用 JavaScript 可显示交互价格图。也可访问下方数据源。</p></noscript>
+      </div>
+      <p class="sources">USD 线性轴。历史日价按周抽样，曲线从各资产首次有数据时开始。选择单一资产可查看其刻度。<a href="https://github.com/coinmetrics/product-docs/blob/master/docs/market-data/reference-rates-overview/reference_rate.md">Coin Metrics · 参考价说明</a><a href="https://github.com/coinmetrics/data/blob/master/LICENSE">Community Data · CC BY-NC 4.0</a></p>
+    </section>
+
+    <section class="slide" id="nft-kitties" tabindex="-1">
+      <p class="eyebrow">NFT 案例 · 收藏与繁育</p>
+      <h2>CryptoKitties 把虚拟猫做成可转移资产</h2>
+      <div class="visual-split">
+        <figure class="course-figure"><img src="course-assets/network-media/cryptokitties-breeding.png" width="960" height="415" alt="两只已有代币编号的亲代猫繁育出一只带有新编号和属性的后代。"><figcaption>课件示意图 · <a href="https://etherscan.io/address/0x06012c8cf97BEaD5deAe237070F9587f8E7A266d">机制依据：CryptoKitties 合约</a></figcaption></figure>
+        <ul class="rows">
+          <li><strong>上线</strong><span>Axiom Zen 于 2017 年 11 月在 Ethereum 推出游戏。每只猫有唯一 ID 与遗传属性，收藏者以钱包持有、繁育和交易。</span></li>
+          <li><strong>运作</strong><span>繁育产生具有新属性的后代。项目合约把猫的状态、控制地址及转移记录在链上，并设有出售与配种市场。早期实践后来成为 ERC-721 标准讨论的重要案例。</span></li>
+          <li><strong>瓶颈</strong><span>游戏迅速走红，交易激增使 Ethereum 当时的主网容量、确认等待和手续费问题更明显。</span></li>
+          <li><strong>学到什么</strong><span>可复制的是图像与资料。协议能辨认的是某个合约里的唯一代币，以及哪个地址可以转移它。</span></li>
+        </ul>
+      </div>
+      <p class="sources"><a href="https://www.prnewswire.com/news-releases/cryptokitties-the-worlds-first-ethereum-game-launches-today-660494083.html">Axiom Zen · 上线公告</a><a href="https://etherscan.io/address/0x06012c8cf97BEaD5deAe237070F9587f8E7A266d">Ethereum 链上合约</a><a href="https://consensys.io/blog/the-inside-story-of-the-cryptokitties-congestion-crisis">Consensys · 参与团队的拥堵记录</a><a href="https://en.wikipedia.org/wiki/CryptoKitties">延伸阅读 · CryptoKitties</a></p>
+    </section>
+
+    <section class="slide" id="nft-apes" tabindex="-1">
+      <p class="eyebrow">NFT 案例 · 品牌与社群</p>
+      <h2>Bored Ape Yacht Club 将收藏品与会员权益结合</h2>
+      <div class="visual-split">
+        <figure class="course-figure"><img src="course-assets/network-media/bayc-entitlements.png" width="960" height="415" alt="一枚 BAYC 代币的三类关系：链上归属、会员访问资格和图像许可。"><figcaption>课件示意图 · <a href="https://www.boredapeyachtclub.com/bayc-license">机制依据：BAYC License</a></figcaption></figure>
+        <ul class="rows">
+          <li><strong>发行</strong><span>Yuga Labs 2021 年 4 月推出 10,000 个 Ethereum NFT，以不同服饰、背景等特征组合区分。初始公开铸造价为 0.08 ETH。</span></li>
+          <li><strong>使用权</strong><span>代币曾用作会员凭证，提供社群体验。项目许可对持有人使用对应图像及商业化作出约定，权利范围由具体条款界定。</span></li>
+          <li><strong>市场事件</strong><span>2021 年 9 月，苏富比一组 101 枚 BAYC NFT 合计成交约 2,440 万美元。这是单个拍卖组合的历史成交结果。</span></li>
+          <li><strong>与 CryptoKitties 的区别</strong><span>两者都借助合约记录代币归属。前者侧重品牌、访问及许可，后者将繁育和交易放入游戏规则。</span></li>
+        </ul>
+      </div>
+      <p class="sources"><a href="https://www.boredapeyachtclub.com/bayc-license">BAYC License</a><a href="https://etherscan.io/token/0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d">Ethereum 链上合约</a><a href="https://www.sothebys.com/en/articles/2021-historic-year-in-review">Sotheby’s · 2021 成交回顾</a><a href="https://en.wikipedia.org/wiki/Bored_Ape">延伸阅读 · Bored Ape</a></p>
+    </section>
+
+    <section class="slide" id="court" tabindex="-1">
+      <p class="eyebrow">溯源案例 · 法律与数字证据</p>
+      <h2>杭州互联网法院与第三方网页存证</h2>
+      <p>2018 年，华泰一媒诉深圳道同未经许可在网站发布作品。原告通过第三方平台保全网页证据，并将证据数据的摘要写入 Bitcoin 与 Factom。</p>
+      <div class="flow"><span>第三方采集网页与源码</span><span>保存截图和调用日志</span><span>摘要写链</span><span>法院交叉核验</span></div>
+      <div class="grid">
+        <article class="card"><h3>获采信的理由</h3><p>法院审查了来源、生成和传输路径。链上摘要与网页截图、源代码和调用日志能够相互印证。法院判赔 4,000 元。</p></article>
+        <article class="card"><h3>服务提供的价值</h3><p>将容易消失的线上内容及时固定，保存可验证记录。证据可靠性还要审查采集过程、证据关联与原件。</p></article>
+      </div>
+      <p class="sources"><a href="https://www.sdcourt.gov.cn/wfhtqfy/443063/443232/7136161/index.html">法院案例 · （2018）浙0192民初81号</a><a href="https://english.court.gov.cn/2019-12/04/c_766707.htm">最高人民法院英文案例摘要</a></p>
+    </section>
+
+    <section class="slide" id="tracr" tabindex="-1">
+      <p class="eyebrow">溯源案例 · 商品验真</p>
+      <h2>De Beers Tracr 记录天然钻石的来源与流转</h2>
+      <p>Tracr 于 2018 年进入研发试点，De Beers 在 2022 年宣布规模化上线。平台通过钻石的数字记录，将来源与供应链上可核验的流转信息关联。</p>
+      <div class="visual-split">
+        <figure class="course-figure"><img src="course-assets/network-media/tracr-provenance.png" width="960" height="415" alt="钻石从原石登记、成像绑定、加工交接到下游核查，实物与数字记录一起流转。"><figcaption>课件示意图 · <a href="https://www.tracr.com/">流程参考：Tracr</a></figcaption></figure>
+        <div class="visual-notes">
+          <article class="card"><h3>规模数据</h3><p>据 De Beers 公告，规模推出前，当年前三场销售活动中，按价值计约四分之一的产量已登记在 Tracr。分母为 De Beers 产量价值，统计与口径来自企业。</p></article>
+          <article class="card"><h3>验真的边界</h3><p>账本便于发现历史记录被改动，真实来源仍取决于可信初始登记、实物与标识绑定，以及后续交接的核验。</p></article>
+        </div>
+      </div>
+      <p class="sources"><a href="https://www.debeersgroup.com/news-insights/business-market/2022/de-beers-group-introduces-worlds-first-blockchain-backed-diamond-source-platform-at-scale">De Beers Group · 2022 年上线公告</a><a href="https://www.tracr.com/">Tracr · 平台说明</a></p>
+    </section>
+
+    <section class="slide" id="summary" tabindex="-1">
+      <p class="eyebrow">模块总结</p>
+      <h2>网络空间的四个第一性原理</h2>
+      <ul class="rows">
+        <li><strong>去中心</strong><span>互联与冗余路径降低对单一节点的依赖。真实世界仍有接入、路由和平台瓶颈。</span></li>
+        <li><strong>开放</strong><span>公开接口降低接入与创新成本，互操作和参与者增长为正向网络效应创造条件。</span></li>
+        <li><strong>复制</strong><span>低成本副本支撑传播、缓存与共创，也让访问许可、分发收益和著作权需要重新安排。</span></li>
+        <li><strong>基于系统共识的存证</strong><span>共同验证、排序和可核查历史使链上控制权和部分证据可证明。实物、身份和版权还需链外证据与制度承接。</span></li>
+      </ul>
+      <a class="module-link" href="course.html">返回课程首页</a>
+    </section>
+  </main>
+  <nav class="deck-controls" aria-label="幻灯片导航" hidden>
+    <button class="button" id="previous" type="button">上一页</button>
+    <label><select id="slide-picker" aria-label="跳转到幻灯片"></select></label>
+    <span class="slide-progress" id="slide-progress" aria-live="polite"></span>
+    <button class="button" id="next" type="button">下一页</button>
+  </nav>
+</body>
+</html>

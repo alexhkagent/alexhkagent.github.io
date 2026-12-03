@@ -24,6 +24,7 @@ function show(index, { focus = false } = {}) {
   picker.selectedIndex = current;
   previous.disabled = current === 0;
   next.disabled = current === slides.length - 1;
+  stage.dispatchEvent(new Event('slidechange'));
   if (focus) slides[current].focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
