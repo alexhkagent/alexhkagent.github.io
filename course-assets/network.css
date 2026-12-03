@@ -193,7 +193,7 @@
 }
 .ico-row meter { width: 100%; }
 .ico-row strong { font-size: .87em; }
-.market-toolbar, .market-toggles {
+.market-toolbar, .market-toggles, .market-range {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -208,6 +208,17 @@
 }
 .market-toggles legend { font-weight: 650; }
 .market-toggles label { cursor: pointer; }
+.market-range { font-size: .88rem; }
+.market-range label { display: inline-flex; align-items: center; gap: .3em; }
+.market-range input, .market-range select {
+  padding: .25em .45em;
+  min-height: 2.15rem;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
 .market-toggles input, .market-slider input { accent-color: var(--accent); }
 .market-toggles span { border-bottom: 2px solid currentColor; }
 .market-toggles [data-series="btc"] { color: #17574e; }
@@ -293,6 +304,10 @@
   color: var(--muted);
   font-size: .85rem;
 }
+.nft-figures { display: grid; gap: .55rem; }
+.nft-figures img { width: auto; max-width: 100%; }
+.nft-figures a img { max-height: min(31vh, 16rem); }
+.nft-mechanism img { max-height: 6.5rem; }
 .whitepaper-figure img {
   max-width: 100%;
   max-height: min(57vh, 32rem);
@@ -417,7 +432,7 @@
 .blockchain-transition .section-quote { margin: 0 0 .35em; font-size: clamp(1.25rem, 2.1vw, 1.9rem); }
 .blockchain-transition .visual-notes { margin-top: .8rem; }
 @media (min-width: 761px) and (max-height: 780px) {
-  .network-deck :is(#ethereum-ico-code, #nft-apes) { padding-block: .85rem; }
+  .network-deck :is(#ethereum-ico-code, #nft-kitties, #nft-apes) { padding-block: .85rem; }
 }
 @media (max-width: 760px) {
   .visual-split, .code-split, .blockchain-transition { grid-template-columns: minmax(0, 1fr); }

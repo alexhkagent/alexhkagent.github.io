@@ -16,7 +16,10 @@
   <header class="deck-bar">
     <a class="deck-brand" href="course.html">FB5807P · 课程首页</a>
     <div class="deck-actions">
-      <a class="button" href="module02-information-systems-research.html">模块 02</a>
+      <nav class="deck-modules" aria-label="模块导航">
+        <a class="button" href="module02-information-systems-research.html" rel="prev">上一模块</a>
+        <button class="button" type="button" disabled>下一模块</button>
+      </nav>
       <button class="button" id="fullscreen" type="button" hidden>全屏</button>
     </div>
   </header>
@@ -25,13 +28,14 @@
       <div>
         <p class="eyebrow">MODULE 03</p>
         <h1>网络技术与网络空间的第一性原理</h1>
-        <p class="lead">互联网让信息可以跨网络传输、复制和协作。区块链让参与者按同一套规则验证记录，并判断链上资产由谁控制。</p>
+        <p class="lead">从互联网的去中心、开放与复制出发，理解 Bitcoin 如何建立共识并进入市场，Ethereum 如何让链上规则可编程，以及共识存证如何支持对记录和链上资产归属的验证。</p>
       </div>
       <nav class="module-outline" aria-label="模块目录">
-        <a href="#history">互联网、数字复制与开放协作</a>
-        <a href="#origin">从哈希与签名到 Bitcoin</a>
-        <a href="#bitcoin-pizza">Bitcoin 如何连接市场</a>
-        <a href="#blockchain-2">Ethereum、存证与市场</a>
+        <a href="#history">互联网如何传输、复制与组织协作</a>
+        <a href="#bitcoin-purpose">Bitcoin 如何验证交易并形成共识</a>
+        <a href="#bitcoin-pizza">从披萨支付到交易所与平台治理</a>
+        <a href="#blockchain-2">Ethereum、智能合约与共识存证</a>
+        <a href="#ico">ICO、稳定币与加密资产市场</a>
         <a href="#nft-kitties">NFT、司法存证与商品验真</a>
       </nav>
     </section>
@@ -584,7 +588,7 @@ contract CourseICO is ERC20 {
 
     <section class="slide" id="market" tabindex="-1">
       <p class="eyebrow">加密市场 · 价格数据</p>
-      <h2>主要加密资产价格走势 · 2013 年至今</h2>
+      <h2>主要加密资产价格走势 · 2012 年至今</h2>
       <div class="market-panel">
         <div class="market-toolbar">
           <fieldset class="market-toggles">
@@ -594,22 +598,36 @@ contract CourseICO is ERC20 {
             <label><input type="checkbox" value="xrp" checked><span data-series="xrp">XRP</span></label>
             <label><input type="checkbox" value="ltc" checked><span data-series="ltc">LTC</span></label>
           </fieldset>
+          <div class="market-range">
+            <label>起始日期 <input type="date" id="market-start" min="2012-01-01" value="2012-01-01" required></label>
+            <label>结束日期 <input type="date" id="market-end" min="2012-01-01" required></label>
+            <label>价格刻度 <select id="market-scale">
+              <option value="linear">线性</option>
+              <option value="log">对数</option>
+            </select></label>
+          </div>
           <button class="button" id="refresh-market" type="button">更新数据</button>
         </div>
-        <div class="market-chart" id="market-chart" aria-label="2013 年以来 BTC、ETH、XRP 与 LTC 的美元价格线性图"></div>
+        <div class="market-chart" id="market-chart"></div>
         <output class="market-inspection" id="market-detail">将鼠标指向图表，或用下方滑块查看日期。</output>
         <label class="market-slider">查看日期 <input id="market-date" type="range" min="0" max="1" value="1" aria-label="查看历史价格的日期" disabled></label>
         <p class="meta" id="market-status" aria-live="polite">正在读取价格数据。</p>
         <noscript><p>启用 JavaScript 可显示交互价格图。也可访问下方数据源。</p></noscript>
       </div>
-      <p class="sources">USD 线性轴。历史日价按周抽样，曲线从各资产首次有数据时开始。选择单一资产可查看其刻度。<a href="https://github.com/coinmetrics/product-docs/blob/master/docs/market-data/reference-rates-overview/reference_rate.md">Coin Metrics · 参考价说明</a><a href="https://github.com/coinmetrics/data/blob/master/LICENSE">Community Data · CC BY-NC 4.0</a></p>
+      <p class="sources">价格以美元计。短区间显示日价，超过两年按周抽样。曲线从各资产首次有数据时开始。<a href="https://github.com/coinmetrics/product-docs/blob/master/docs/market-data/reference-rates-overview/reference_rate.md">Coin Metrics · 参考价说明</a><a href="https://github.com/coinmetrics/data/blob/master/LICENSE">Community Data · CC BY-NC 4.0</a></p>
     </section>
 
     <section class="slide" id="nft-kitties" tabindex="-1">
       <p class="eyebrow">NFT 案例 · 收藏与繁育</p>
       <h2>CryptoKitties 把虚拟猫做成可转移资产</h2>
       <div class="visual-split">
-        <figure class="course-figure"><img src="course-assets/network-media/cryptokitties-breeding.png" width="960" height="415" alt="两只已有代币编号的亲代猫繁育出一只带有新编号和属性的后代。"><figcaption>课件示意图 · <a href="https://etherscan.io/address/0x06012c8cf97BEaD5deAe237070F9587f8E7A266d">机制依据：CryptoKitties 合约</a></figcaption></figure>
+        <div class="nft-figures">
+          <figure class="course-figure">
+            <a href="course-assets/network-media/cryptokitties-marketplace.webp" target="_blank" rel="noopener"><img src="course-assets/network-media/cryptokitties-marketplace.webp" width="800" height="367" alt="CryptoKitties 网页应用的市场界面，展示可交易的虚拟猫和筛选控件。"></a>
+            <figcaption>CryptoKitties 市场界面 · <a href="https://www.coingecko.com/learn/beginners-guide-to-cryptokitties">截图来源：CoinGecko 教程</a></figcaption>
+          </figure>
+          <figure class="course-figure nft-mechanism"><img src="course-assets/network-media/cryptokitties-breeding.png" width="960" height="415" alt="两只已有代币编号的亲代猫繁育出一只带有新编号和属性的后代。"><figcaption>繁育机制 · <a href="https://etherscan.io/address/0x06012c8cf97BEaD5deAe237070F9587f8E7A266d">CryptoKitties 合约</a></figcaption></figure>
+        </div>
         <ul class="rows">
           <li><strong>上线</strong><span>Axiom Zen 于 2017 年 11 月在 Ethereum 推出游戏。每只猫有唯一 ID 与遗传属性，收藏者以钱包持有、繁育和交易。</span></li>
           <li><strong>运作</strong><span>繁育产生具有新属性的后代。项目合约把猫的状态、控制地址及转移记录在链上，并设有出售与配种市场。早期实践后来成为 ERC-721 标准讨论的重要案例。</span></li>
@@ -624,7 +642,13 @@ contract CourseICO is ERC20 {
       <p class="eyebrow">NFT 案例 · 品牌与社群</p>
       <h2>Bored Ape Yacht Club 将收藏品与会员权益结合</h2>
       <div class="visual-split">
-        <figure class="course-figure"><img src="course-assets/network-media/bayc-entitlements.png" width="960" height="415" alt="一枚 BAYC 代币的三类关系：链上归属、会员访问资格和图像许可。"><figcaption>课件示意图 · <a href="https://www.boredapeyachtclub.com/bayc-license">机制依据：BAYC License</a></figcaption></figure>
+        <div class="nft-figures">
+          <figure class="course-figure">
+            <a href="course-assets/network-media/bored-ape-8817.webp" target="_blank" rel="noopener"><img src="course-assets/network-media/bored-ape-8817.webp" width="520" height="520" alt="Bored Ape #8817，橙色背景、金色毛发、彩色螺旋桨帽和黑色高领毛衣。"></a>
+            <figcaption>Bored Ape #8817 · Yuga Labs · <a href="https://opensea.io/item/ethereum/0xbc4ca0eda7647a8ab7c2061c2e118a18a936f13d/8817">图片来源：OpenSea 藏品页</a></figcaption>
+          </figure>
+          <figure class="course-figure nft-mechanism"><img src="course-assets/network-media/bayc-entitlements.png" width="960" height="415" alt="一枚 BAYC 代币的三类关系：链上归属、会员访问资格和图像许可。"><figcaption>代币与权益 · <a href="https://www.boredapeyachtclub.com/bayc-license">BAYC License</a></figcaption></figure>
+        </div>
         <ul class="rows">
           <li><strong>发行</strong><span>Yuga Labs 2021 年 4 月推出 10,000 个 Ethereum NFT，以不同服饰、背景等特征组合区分。初始公开铸造价为 0.08 ETH。</span></li>
           <li><strong>使用权</strong><span>代币曾用作会员凭证，提供社群体验。项目许可对持有人使用对应图像及商业化作出约定，权利范围由具体条款界定。</span></li>
